@@ -1,27 +1,30 @@
 import { createTheme } from "@mui/material/styles";
 
 /**
- * Soft journal-app style: elevated panels with big rounded corners, pill buttons and chips, and one type
- * family everywhere: IBM Plex Sans, with IBM Plex Sans TC / SC / JP for Chinese and Japanese (src/fonts.ts).
- * Orbitron is reserved for the badge.
+ * Soft journal-app style: elevated panels with big rounded corners and pill buttons and chips, set in each
+ * platform's own UI fonts (no web fonts: nothing to download, no font flash). Orbitron is reserved for the badge.
  *
- * --cjk is set per language (html[lang], or any element with its own lang, such as the language menu) so
- * CJK text uses the matching Plex face, then the system's native font while it loads.
- * zh-Hant follows Hong Kong: the page is tagged zh-Hant-HK and PingFang HK is the first fallback.
+ * Latin: SF Pro (macOS / iOS), Segoe UI (Windows), Roboto (Android, ChromeOS), Noto Sans / Ubuntu / Cantarell
+ * (Linux desktops). None of these has CJK glyphs, so CJK text falls through to --cjk, which is ordered per
+ * language: Hiragino first would show Chinese in Japanese glyph forms, PingFang SC first would show Japanese in
+ * Chinese ones. Each list names the macOS, Windows and Linux / Android font. zh-Hant follows Hong Kong.
+ * --cjk is set on html[lang], and on any element with its own lang (the language menu).
  */
 const CJK = {
-  "zh-Hans": '"IBM Plex Sans SC", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans SC"',
-  "zh-Hant": '"IBM Plex Sans TC", "PingFang HK", "PingFang TC", "Microsoft JhengHei", "Noto Sans HK"',
-  ja: '"IBM Plex Sans JP", "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Yu Gothic UI", Meiryo, "Noto Sans JP"',
+  ja: '"Hiragino Sans", "Hiragino Kaku Gothic ProN", "Yu Gothic UI", "Meiryo UI", Meiryo, "Noto Sans JP", "Noto Sans CJK JP"',
+  "zh-Hant": '"PingFang HK", "PingFang TC", "Microsoft JhengHei UI", "Microsoft JhengHei", "Noto Sans HK", "Noto Sans CJK HK", "Noto Sans TC", "Noto Sans CJK TC"',
+  "zh-Hans": '"PingFang SC", "Microsoft YaHei UI", "Microsoft YaHei", "Noto Sans SC", "Noto Sans CJK SC"',
 } as const;
-export const SANS = '"IBM Plex Sans", var(--cjk), -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif';
+const CJK_EN = `${CJK.ja}, ${CJK["zh-Hant"]}, ${CJK["zh-Hans"]}`; // English pages show no CJK except the language menu, which sets its own lang.
+export const SANS = '-apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", Roboto, "Noto Sans", Ubuntu, Cantarell, "Helvetica Neue", Arial, var(--cjk), sans-serif';
+const forLang = (l: string) => `html:lang(${l}), body [lang]:lang(${l})`;
+
 /**
  * One size scale for controls, so rows line up and nothing jumps between states:
  * header controls and medium buttons 44, pills / toolbar buttons / swatches 36 (40 on touch screens).
  */
 export const SIZE = { control: 44, pill: 36, touch: 40 } as const;
 export const TOUCH = "@media (pointer: coarse)";
-const forLang = (l: string) => `html:lang(${l}), body [lang]:lang(${l})`;
 
 /**
  * Palette, following Google's Material 3 tonal approach:
@@ -98,11 +101,9 @@ export const theme = createTheme({
     MuiCssBaseline: {
       styleOverrides: () => ({
         // English falls back to the system sans; the CJK stacks only kick in for those languages.
-        html: { "--cjk": "system-ui" },
-        [forLang("en")]: { "--cjk": "system-ui" },
-        [forLang("zh-Hans")]: { "--cjk": CJK["zh-Hans"] },
-        [forLang("zh-Hant")]: { "--cjk": CJK["zh-Hant"] },
-        [forLang("ja")]: { "--cjk": CJK.ja },
+        html: { "--cjk": CJK_EN },
+        [forLang("en")]: { "--cjk": CJK_EN },
+        ...Object.fromEntries(Object.entries(CJK).map(([l, stack]) => [forLang(l), { "--cjk": stack }])),
         // An element with its own lang (the language menu) re-resolves the font stack with its own --cjk.
         "body [lang]": { fontFamily: SANS },
         ":root": { "--surface": COLORS.light.surface, "--strip": COLORS.light.strip, "--border": COLORS.light.border, "--accent": COLORS.light.brand, "--accent-rgb": COLORS.light.brandRgb, "--container": COLORS.light.container, "--on-container": COLORS.light.onContainer },

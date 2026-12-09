@@ -240,7 +240,7 @@ ingress-mission-day-badge-generator/
 │   │   └── actions.ts      # Zoom / rotate / flip / fill / fit / center shared by toolbar and keys
 │   ├── components/         # Stage (pointer & wheel gestures, snapping), ImageList, Inspector, EditorToolbar, …
 │   ├── i18n/               # en (default) · zh-Hans · zh-Hant · ja dictionaries, t() / useT(), language store
-│   ├── theme.ts            # MUI theme: light & dark palettes, IBM Plex Sans with TC / SC / JP faces
+│   ├── theme.ts            # MUI theme: light & dark palettes, system UI font stack, per-language CJK order
 │   └── App.tsx             # Layout, drag-and-drop, paste, keyboard shortcuts
 ├── server.ts               # Optional Bun static server with SPA fallback & security headers
 └── wrangler.toml           # Cloudflare Workers static assets & custom domain
@@ -264,6 +264,6 @@ ingress-mission-day-badge-generator/
 
 ## License & Disclaimer
 
-The source code and the sample artwork are licensed under the [MIT License](LICENSE). Orbitron is under the [SIL Open Font License](public/fonts/OFL.txt). IBM Plex Sans, IBM Plex Sans JP (via Fontsource), IBM Plex Sans TC and IBM Plex Sans SC (from IBM) are under the SIL Open Font License. The Mission Day template belongs to Niantic Spatial, Inc. and is not covered by the MIT License; see [NOTICE](NOTICE).
+The source code and the sample artwork are licensed under the [MIT License](LICENSE). Orbitron is under the [SIL Open Font License](public/fonts/OFL.txt). The Mission Day template belongs to Niantic Spatial, Inc. and is not covered by the MIT License; see [NOTICE](NOTICE).
 
 **Ingress Mission Day Badge Generator** is an unofficial community project and is not affiliated with, endorsed by, or sponsored by Niantic Spatial. *Ingress*, *Ingress Mission Day* and the associated artwork are trademarks and property of Niantic Spatial, Inc.
