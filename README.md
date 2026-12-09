@@ -21,10 +21,10 @@
 
 An open-source web editor that frames photos inside the official **Ingress Mission Day** template (without partner logo), typesets the city or event name in **Orbitron**, runs pre-export checks, and outputs the **512 × 512 opaque PNG** required by Niantic Spatial.
 
-Everything — image decoding, canvas compositing, quality checks, and ZIP packaging — runs locally in the browser on static assets with no upload server.
+Everything (image decoding, canvas compositing, quality checks, and ZIP packaging) runs locally in the browser on static assets with no upload server.
 
 > [!TIP]
-> **Use it online at [md.ingress.observer](https://md.ingress.observer)** — no install or sign-in required.
+> **Use it online at [md.ingress.observer](https://md.ingress.observer)** with no install or sign-in required.
 > Open **[md.ingress.observer/?sample](https://md.ingress.observer/?sample)** (or click **Try a sample photo** inside the empty editor) to explore with bundled sample artwork preloaded.
 
 ---
@@ -62,21 +62,21 @@ Everything — image decoding, canvas compositing, quality checks, and ZIP packa
 ## Quick Guide
 
 1. **Open the app** at **<https://md.ingress.observer>** on desktop or mobile.
-2. **Add one or more photos** — drag and drop anywhere on the page, click the badge canvas or **Add images**, paste from your clipboard (<kbd>⌘</kbd>/<kbd>Ctrl</kbd>+<kbd>V</kbd>), or load the sample scene.
-3. **Frame the photo** — drag to reposition, scroll or pinch to zoom, and use <kbd>⌥ Option</kbd>/<kbd>Alt</kbd>+scroll or two-finger twist to rotate.
-4. **Set the title** — open the **Text** tab and enter the city or event name (e.g., `BEIJING 2027`), adjusting weight, size, tracking, vertical offset, or color if needed.
-5. **Export** — open the **Export** tab, confirm commercial-use rights for the imagery, and download either the active **512 × 512 PNG** or a numbered **ZIP** archive for multiple badges.
+2. **Add one or more photos:** Drag and drop anywhere on the page, click the badge canvas or **Add images**, paste from your clipboard (<kbd>⌘</kbd>/<kbd>Ctrl</kbd>+<kbd>V</kbd>), or load the sample scene.
+3. **Frame the photo:** Drag to reposition, scroll or pinch to zoom, and use <kbd>⌥ Option</kbd>/<kbd>Alt</kbd>+scroll or two-finger twist to rotate.
+4. **Set the title:** Open the **Text** tab and enter the city or event name (e.g., `BEIJING 2027`), adjusting weight, size, tracking, vertical offset, or color if needed.
+5. **Export:** Open the **Export** tab, confirm commercial-use rights for the imagery, and download either the active **512 × 512 PNG** or a numbered **ZIP** archive for multiple badges.
 
 ---
 
 ## Features
 
-- **Broad Format Support** — Decodes JPEG, PNG, WebP, AVIF, GIF, BMP, ICO, and SVG (rasterized up to 2048 px) natively in the browser, with lazy-loaded fallbacks for **TIFF/DNG** ([`utif2`](https://github.com/photopea/UTIF.js)) and **PSD** composites ([`ag-psd`](https://github.com/Agamnentzar/ag-psd)). Formats are detected via magic bytes rather than file extensions, EXIF orientation is honored, and inputs are capped at 4096 px on the long edge (120 MP guard). **HEIC/HEIF** is recognized and rejected with a hint to convert to JPEG (on iPhone: *Settings › Camera › Formats › Most Compatible*).
-- **Direct Manipulation** — Pan, zoom (10%–1200% of cover scale), rotate, and flip horizontally or vertically using mouse, touch gestures, sliders, toolbar buttons, or keyboard shortcuts. Dragging magnetically snaps to edges and center; hold <kbd>⌥ Option</kbd>/<kbd>Alt</kbd> to bypass snapping.
-- **Template-Calibrated Typography** — Bundled **Orbitron** (`Regular`, `Medium`, `Bold`, `Black`), calibrated to Niantic Spatial's reference badge (`Bold`, `38.75 px`, `6.5 px` letter spacing, `ALL CAPS` in 800 × 800 template space). Custom per-character canvas layout guarantees identical tracking across browsers, with an **Auto-fit size** button whenever a title overflows.
-- **Pre-Export Checks & Live Previews** — Real-time checks warn about uncovered gaps, upscaling above `1.3×`, missing or overflowing text, and characters unsupported by Orbitron. Live previews render at `200 px`, `84 px`, and `42 px` alongside the editor.
-- **Batch Queue & Per-Image History** — Manage multiple images with drag or keyboard reordering, `Shift`/`⌘`/`Ctrl` multi-select, up to 100 undo/redo steps per photo, undoable deletions (8 s toast) and text resets (6 s toast), and numbered ZIP export (`01-MD-<city>-<image>.png`).
-- **Four Languages & Adaptive Theme** — Switch between **English** (default), **简体中文**, **繁體中文** (Hong Kong conventions, `zh-Hant-HK`), and **日本語** via the header menu or `?lang=` (`en`, `zh-Hans`, `zh-Hant`, `ja`). Supports Light, Dark, and System themes applied before first paint via [`public/color-scheme.js`](public/color-scheme.js) to prevent theme flashing.
+- **Broad Format Support:** Decodes JPEG, PNG, WebP, AVIF, GIF, BMP, ICO, and SVG (rasterized up to 2048 px) natively in the browser, with lazy-loaded fallbacks for **TIFF/DNG** ([`utif2`](https://github.com/photopea/UTIF.js)) and **PSD** composites ([`ag-psd`](https://github.com/Agamnentzar/ag-psd)). Formats are detected via magic bytes rather than file extensions, EXIF orientation is honored, and inputs are capped at 4096 px on the long edge (120 MP guard). **HEIC/HEIF** is recognized and rejected with a hint to convert to JPEG (on iPhone: *Settings › Camera › Formats › Most Compatible*).
+- **Direct Manipulation:** Pan, zoom (10%–1200% of cover scale), rotate, and flip horizontally or vertically using mouse, touch gestures, sliders, toolbar buttons, or keyboard shortcuts. Dragging magnetically snaps to edges and center; hold <kbd>⌥ Option</kbd>/<kbd>Alt</kbd> to bypass snapping.
+- **Template-Calibrated Typography:** Bundled **Orbitron** (`Regular`, `Medium`, `Bold`, `Black`), calibrated to Niantic Spatial's reference badge (`Bold`, `38.75 px`, `6.5 px` letter spacing, `ALL CAPS` in 800 × 800 template space). Custom per-character canvas layout guarantees identical tracking across browsers, with an **Auto-fit size** button whenever a title overflows.
+- **Pre-Export Checks & Live Previews:** Real-time checks warn about uncovered gaps, upscaling above `1.3×`, missing or overflowing text, and characters unsupported by Orbitron. Live previews render at `200 px`, `84 px`, and `42 px` alongside the editor.
+- **Batch Queue & Per-Image History:** Manage multiple images with drag or keyboard reordering, `Shift`/`⌘`/`Ctrl` multi-select, up to 100 undo/redo steps per photo, undoable deletions (8 s toast) and text resets (6 s toast), and numbered ZIP export (`01-MD-<city>-<image>.png`).
+- **Four Languages & Adaptive Theme:** Switch between **English** (default), **简体中文**, **繁體中文** (Hong Kong conventions, `zh-Hant-HK`), and **日本語** via the header menu or `?lang=` (`en`, `zh-Hans`, `zh-Hant`, `ja`). Supports Light, Dark, and System themes applied before first paint via [`public/color-scheme.js`](public/color-scheme.js) to prevent theme flashing.
 
 ---
 
@@ -93,9 +93,9 @@ Everything — image decoding, canvas compositing, quality checks, and ZIP packa
 - **Images**: Numbered in ZIP order; click to edit, `Shift`-click or `⌘`/`Ctrl`-click to multi-select, drag to reorder, remove with **×** or <kbd>Delete</kbd> (undoable).
 - **Editor**: Live canvas with floating toolbar for zoom, 90° rotation, flip, Fill / Fit / Center, Undo / Redo, and toggles for *show outside frame*, *guides*, and *snap*.
 - **Inspector**:
-  - **Photo** — Zoom, rotation, X/Y sliders, Fill / Fit / Center / Reset, placement checks, and background fill color.
-  - **Text** — City/event name, Reset (with Undo), ALL CAPS, weight, size, letter spacing, vertical position, color, text checks, and multi-size previews.
-  - **Export** — Output summary (`512 × 512 px · PNG`), commercial-use confirmation, single PNG download, selected/all ZIP downloads, ZIP filename preview list, and multi-size previews.
+  - **Photo:** Zoom, rotation, X/Y sliders, Fill / Fit / Center / Reset, placement checks, and background fill color.
+  - **Text:** City/event name, Reset (with Undo), ALL CAPS, weight, size, letter spacing, vertical position, color, text checks, and multi-size previews.
+  - **Export:** Output summary (`512 × 512 px · PNG`), commercial-use confirmation, single PNG download, selected/all ZIP downloads, ZIP filename preview list, and multi-size previews.
 
 ### Keyboard Shortcuts
 
@@ -145,7 +145,7 @@ flowchart LR
     J -->|"fflate zipSync"| K["Numbered ZIP"]
 ```
 
-Every surface — the main canvas, queue thumbnails, 200 / 84 / 42 px previews, and the exported PNG — renders through the exact same `drawScene` function, ensuring WYSIWYG parity.
+Every surface (the main canvas, queue thumbnails, 200 / 84 / 42 px previews, and the exported PNG) renders through the exact same `drawScene` function, ensuring WYSIWYG parity.
 
 ### Niantic Spatial Submission Alignment
 
@@ -254,21 +254,21 @@ ingress-mission-day-badge-generator/
 ```
 
 **Key design choices:**
-- **Single-Source Renderer** — `drawScene` always draws in `800 × 800` template coordinates and scales cleanly to high-DPI displays, thumbnails, previews, and the `512 × 512` export.
-- **Mip-Mapped Downscaling** — `Picture` lazily generates halved mip levels so high-resolution photos downscale smoothly without aliasing shimmer.
-- **Code-Split Decoders** — `utif2` and `ag-psd` are dynamically imported only when a TIFF/DNG or PSD file is opened.
-- **Transaction-Based History** — Continuous drags and slider changes update smoothly at frame rate and commit a single undo snapshot on release.
+- **Single-Source Renderer:** `drawScene` always draws in `800 × 800` template coordinates and scales cleanly to high-DPI displays, thumbnails, previews, and the `512 × 512` export.
+- **Mip-Mapped Downscaling:** `Picture` lazily generates halved mip levels so high-resolution photos downscale smoothly without aliasing shimmer.
+- **Code-Split Decoders:** `utif2` and `ag-psd` are dynamically imported only when a TIFF/DNG or PSD file is opened.
+- **Transaction-Based History:** Continuous drags and slider changes update smoothly at frame rate and commit a single undo snapshot on release.
 
 ---
 
 ## Privacy & Security
 
-- **Zero Image Uploads** — Photos stay strictly on your device; there is no backend API or image telemetry.
-- **External Requests** — The app code contains no analytics. The CSP allows only two external origins:
+- **Zero Image Uploads:** Photos stay strictly on your device; there is no backend API or image telemetry.
+- **External Requests:** The app code contains no analytics. The CSP allows only two external origins:
   1. **Google Fonts** (`fonts.googleapis.com` and `fonts.gstatic.com`) for the UI font family (**Noto Sans** + per-language **Noto Sans JP / HK / SC**).
   2. **Cloudflare Web Analytics** (`static.cloudflareinsights.com` / `cloudflareinsights.com`), injected only if enabled on the Cloudflare zone.
-- **Local Storage** — Only preferences are persisted in `localStorage`: editor settings (`md-badge-studio:v2`), theme mode (`mui-mode`), and UI language (`md-lang`).
-- **Hardened Headers** — [`public/_headers`](public/_headers) and [`server.ts`](server.ts) enforce `default-src 'self'`, `worker-src 'none'`, `object-src 'none'`, `frame-ancestors 'none'`, `X-Content-Type-Options: nosniff`, and strict `Referrer-Policy`.
+- **Local Storage:** Only preferences are persisted in `localStorage`: editor settings (`md-badge-studio:v2`), theme mode (`mui-mode`), and UI language (`md-lang`).
+- **Hardened Headers:** [`public/_headers`](public/_headers) and [`server.ts`](server.ts) enforce `default-src 'self'`, `worker-src 'none'`, `object-src 'none'`, `frame-ancestors 'none'`, `X-Content-Type-Options: nosniff`, and strict `Referrer-Policy`.
 
 ---
 
@@ -276,6 +276,6 @@ ingress-mission-day-badge-generator/
 
 - Source code and bundled sample artwork are licensed under the **[MIT License](LICENSE)**.
 - **Orbitron** (`public/fonts/Orbitron-*.ttf`) and **Noto Sans** are licensed under the **[SIL Open Font License 1.1](public/fonts/OFL.txt)**.
-- The Ingress Mission Day badge template (`public/templates/md-without-partner.png`) belongs to **Niantic Spatial, Inc.** and is excluded from the MIT License — see **[NOTICE](NOTICE)**.
+- The Ingress Mission Day badge template (`public/templates/md-without-partner.png`) belongs to **Niantic Spatial, Inc.** and is excluded from the MIT License (see **[NOTICE](NOTICE)**).
 
 **Ingress Mission Day Badge Generator** is an unofficial community tool and is not affiliated with, endorsed by, or sponsored by Niantic Spatial, Inc. *Ingress*, *Ingress Mission Day*, and associated artwork are trademarks and property of Niantic Spatial, Inc.
