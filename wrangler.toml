@@ -1,0 +1,13 @@
+# Cloudflare Workers (static assets). Deploy: `bun run deploy`, or push to main (GitHub Action).
+name = "md-badge-generator"
+compatibility_date = "2026-12-01"
+
+# Attached as a Custom Domain on deploy; Cloudflare creates the DNS record and certificate.
+routes = [
+  { pattern = "md.ingress.observer", custom_domain = true },
+  { pattern = "md.hkg.im", custom_domain = true },
+]
+
+[assets]
+directory = "./dist"
+not_found_handling = "single-page-application"
