@@ -35,13 +35,13 @@ export const TOUCH = "@media (pointer: coarse)";
  */
 export const COLORS = {
   light: {
-    base: "#EDEFF1", elevated: "#FFFFFF", strip: "#F7F7F9", surface: "#F1F3F4", text: "#1F1F1F", text2: "#5F6368", border: "#E1E3E6",
+    base: "#EDEFF1", elevated: "#FFFFFF", strip: "#F7F7F9", surface: "#F1F3F4", text: "#1F1F1F", text2: "#5F6368", border: "#E1E3E6", outline: "#747775",
     brand: "#146C2E", brandHover: "#0F5223", onBrand: "#FFFFFF", brandRgb: "20,108,46",
     container: "#C4EED0", onContainer: "#0F5223",
     success: "#188038", warning: "#B06000", error: "#D93025", disabled: "#ADB1B5",
   },
   dark: {
-    base: "#131314", elevated: "#1E1F20", strip: "#1A1B1C", surface: "#282A2C", text: "#E3E3E3", text2: "#9AA0A6", border: "#333537",
+    base: "#131314", elevated: "#1E1F20", strip: "#1A1B1C", surface: "#282A2C", text: "#E3E3E3", text2: "#9AA0A6", border: "#333537", outline: "#8E918F",
     brand: "#A8C7FA", brandHover: "#D3E3FD", onBrand: "#062E6F", brandRgb: "168,199,250",
     container: "#004A77", onContainer: "#C2E7FF",
     success: "#81C995", warning: "#FDD663", error: "#F28B82", disabled: "#5F6368",
@@ -106,8 +106,8 @@ export const theme = createTheme({
         ...Object.fromEntries(Object.entries(CJK).map(([l, stack]) => [forLang(l), { "--cjk": stack }])),
         // An element with its own lang (the language menu) re-resolves the font stack with its own --cjk.
         "body [lang]": { fontFamily: SANS },
-        ":root": { "--surface": COLORS.light.surface, "--strip": COLORS.light.strip, "--border": COLORS.light.border, "--accent": COLORS.light.brand, "--accent-rgb": COLORS.light.brandRgb, "--container": COLORS.light.container, "--on-container": COLORS.light.onContainer },
-        ".dark": { "--surface": COLORS.dark.surface, "--strip": COLORS.dark.strip, "--border": COLORS.dark.border, "--accent": COLORS.dark.brand, "--accent-rgb": COLORS.dark.brandRgb, "--container": COLORS.dark.container, "--on-container": COLORS.dark.onContainer },
+        ":root": { "--surface": COLORS.light.surface, "--strip": COLORS.light.strip, "--border": COLORS.light.border, "--outline": COLORS.light.outline, "--hover": "rgba(31,31,31,.06)", "--accent": COLORS.light.brand, "--accent-rgb": COLORS.light.brandRgb, "--container": COLORS.light.container, "--on-container": COLORS.light.onContainer },
+        ".dark": { "--surface": COLORS.dark.surface, "--strip": COLORS.dark.strip, "--border": COLORS.dark.border, "--outline": COLORS.dark.outline, "--hover": "rgba(227,227,227,.08)", "--accent": COLORS.dark.brand, "--accent-rgb": COLORS.dark.brandRgb, "--container": COLORS.dark.container, "--on-container": COLORS.dark.onContainer },
         body: { WebkitFontSmoothing: "antialiased", MozOsxFontSmoothing: "grayscale" },
         "::selection": { background: "rgba(var(--accent-rgb),.25)" },
       }),
@@ -119,11 +119,13 @@ export const theme = createTheme({
       styleOverrides: {
         root: { borderRadius: 999, paddingInline: 22, minHeight: SIZE.control, transition: "background-color .15s, border-color .15s, transform .1s", "&:active": { transform: "scale(.98)" } },
         contained: ({ theme: t }) => ({ "&:hover": { backgroundColor: (t.vars ?? t).palette.primary.dark } }),
+        // Secondary actions: outline only, no fill, so they read as the same size as a filled button on any
+        // background. M3 "outline" color keeps the edge at 3:1+ against panels and the grey drop area.
         outlined: ({ theme: t }) => ({
-          border: "1.5px solid var(--border)",
+          border: "1.5px solid var(--outline)",
           color: (t.vars ?? t).palette.text.primary,
-          backgroundColor: (t.vars ?? t).palette.background.paper,
-          "&:hover": { borderColor: (t.vars ?? t).palette.text.secondary, backgroundColor: "var(--surface)" },
+          backgroundColor: "transparent",
+          "&:hover": { borderColor: (t.vars ?? t).palette.text.secondary, backgroundColor: "var(--hover)" },
         }),
         text: ({ theme: t }) => ({ color: (t.vars ?? t).palette.text.primary }),
         sizeLarge: { minHeight: 52, fontSize: 15 },
@@ -150,7 +152,7 @@ export const theme = createTheme({
           borderRadius: 999,
           padding: "0 16px",
           minHeight: SIZE.pill,
-          border: "1.5px solid var(--border) !important",
+          border: "1.5px solid var(--outline) !important",
           color: (t.vars ?? t).palette.text.primary,
           "&.Mui-selected, &.Mui-selected:hover": {
             backgroundColor: "var(--container)",
