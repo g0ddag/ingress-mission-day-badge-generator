@@ -1,0 +1,6 @@
+/* Only what MUI does not cover: full-height layout and the editor canvas. */
+html, body, #root { height: 100%; }
+.stage-canvas { display: block; touch-action: none; border-radius: 16px; }
+.stage-canvas.grab { cursor: grab; }
+.stage-canvas.grabbing { cursor: grabbing; }
+.badge-canvas { display: block; }

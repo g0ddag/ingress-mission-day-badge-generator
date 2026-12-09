@@ -1,0 +1,30 @@
+{
+  "family": "Orbitron",
+  "fonts": [
+    {
+      "weight": 400,
+      "name": "Regular",
+      "file": "fonts/Orbitron-Regular.ttf",
+      "capHeight": 0.721
+    },
+    {
+      "weight": 500,
+      "name": "Medium",
+      "file": "fonts/Orbitron-Medium.ttf",
+      "capHeight": 0.721
+    },
+    {
+      "weight": 700,
+      "name": "Bold",
+      "file": "fonts/Orbitron-Bold.ttf",
+      "capHeight": 0.721
+    },
+    {
+      "weight": 900,
+      "name": "Black",
+      "file": "fonts/Orbitron-Black.ttf",
+      "capHeight": 0.721
+    }
+  ],
+  "charset": " !\"#$%\u0026'()*+,-./0123456789:;\u003c=\u003e?@ABCDEFGHIJKLMNOPQRSTUVWXYZ[\\]_`abcdefghijklmnopqrstuvwxyz{|}~¡¢£¨°´¶¸¿ÀÁÂÃÄÅÆÇÈÉÊËÌÍÎÏÑÒÓÔÕÖ×ÙÚÛÜÝßàáâãäåæçèéêëìíîïñòóôõö÷ùúûüýÿıŒœŠšŸŽžˆˇ˘˙˚˜–—‘’“”•…€−"
+}

@@ -1,0 +1,13 @@
+{
+  "canvas": 800,
+  "output": 512,
+  "templates": [
+    {
+      "id": "md-without-partner",
+      "name": "Mission Day (no partner)",
+      "file": "templates/md-without-partner.png",
+      "imageArea": { "x": 0, "y": 0, "w": 800, "h": 460 },
+      "text": { "centerX": 400, "centerY": 516.5, "minY": 478, "maxY": 548, "maxWidth": 760 }
+    }
+  ]
+}
