@@ -7,11 +7,10 @@
       "dependencies": {
         "@emotion/react": "^11.14.0",
         "@emotion/styled": "^11.14.1",
-        "@fontsource/noto-serif": "^5.3.1",
-        "@fontsource/noto-serif-hk": "^5.3.1",
-        "@fontsource/noto-serif-jp": "^5.3.2",
-        "@fontsource/noto-serif-sc": "^5.3.2",
-        "@fontsource/poppins": "^5.3.1",
+        "@fontsource/ibm-plex-sans": "^5.3.1",
+        "@fontsource/ibm-plex-sans-jp": "^5.3.1",
+        "@ibm/plex-sans-sc": "^1.1.0",
+        "@ibm/plex-sans-tc": "^1.1.1",
         "@mui/icons-material": "^9",
         "@mui/material": "^9",
         "ag-psd": "^34.2.5",
@@ -155,15 +154,15 @@
 
     "@esbuild/win32-x64": ["@esbuild/win32-x64@0.28.2", "https://registry.npmmirror.com/@esbuild/win32-x64/-/win32-x64-0.28.2.tgz", { "os": "win32", "cpu": "x64" }, "sha512-5ebpxr3nWMzrL/rnUI755Jkuee0bHL/Gq0WTF9lvcpv73wAp5eu8MfBUgWK9bhWvZjj7yX8etf/8tI8Ney695g=="],
 
-    "@fontsource/noto-serif": ["@fontsource/noto-serif@5.3.1", "https://registry.npmmirror.com/@fontsource/noto-serif/-/noto-serif-5.3.1.tgz", {}, "sha512-jcyHu5i85asa4Vy7wo80f54W1qHqc5fDon2xbxBkM3yRkVn4KEsuTAOXPmRbvTH3D7ZSASl0Hz5d7/I24yVjLA=="],
+    "@fontsource/ibm-plex-sans": ["@fontsource/ibm-plex-sans@5.3.1", "https://registry.npmmirror.com/@fontsource/ibm-plex-sans/-/ibm-plex-sans-5.3.1.tgz", {}, "sha512-hoPG0UApEs3Ih291ylTaf0nRsX8XJOC6xixDJrjyycEUtsNaEG7u4d2YSljBtxfeMtyBJYITGZXq2ssa1J4nQA=="],
 
-    "@fontsource/noto-serif-hk": ["@fontsource/noto-serif-hk@5.3.1", "https://registry.npmmirror.com/@fontsource/noto-serif-hk/-/noto-serif-hk-5.3.1.tgz", {}, "sha512-nR9aavMxhKp+7r23LPo29YbmT47rJuUf9QHqoLmKMnrRLGVB0i4cq55kZghphuA//iPXHpGLSnRhj4M6u9GDzA=="],
+    "@fontsource/ibm-plex-sans-jp": ["@fontsource/ibm-plex-sans-jp@5.3.1", "https://registry.npmmirror.com/@fontsource/ibm-plex-sans-jp/-/ibm-plex-sans-jp-5.3.1.tgz", {}, "sha512-lFejXBGcWN/htaffKJryghb/zd2WKwFKyJWJRTcRP57/HUAGEdjNHI0UtIUN8pv4A5F9hPBxZ0dY8oILd88xIA=="],
 
-    "@fontsource/noto-serif-jp": ["@fontsource/noto-serif-jp@5.3.2", "https://registry.npmmirror.com/@fontsource/noto-serif-jp/-/noto-serif-jp-5.3.2.tgz", {}, "sha512-vlykINRu2R4UgPfbf/Mh5KtgV+QWsAy6C0hMnLweIJdBAk05N5kim/MWG25R4TJRMbIDW03wQ+kKl/OyiX2L4Q=="],
+    "@ibm/plex-sans-sc": ["@ibm/plex-sans-sc@1.1.0", "https://registry.npmmirror.com/@ibm/plex-sans-sc/-/plex-sans-sc-1.1.0.tgz", { "dependencies": { "@ibm/telemetry-js": "^1.8.0" }, "hasInstallScript": true }, "sha512-IkhORwgw/CrsUss7uW9Rj6KKSsGQoIyIaNWjjju/7sV7SYS3yk0c/DgZN/leIG3Co5lN/X4Or/sQaL+SdvmSIg=="],
 
-    "@fontsource/noto-serif-sc": ["@fontsource/noto-serif-sc@5.3.2", "https://registry.npmmirror.com/@fontsource/noto-serif-sc/-/noto-serif-sc-5.3.2.tgz", {}, "sha512-GuZLZldJB/EcFzseWfESEhXlEFzYAArysSylwrrzYSQHnNLSsiSrydyoLRo2FrBJq8VI/BaGZa8TyQzrxVkDwA=="],
+    "@ibm/plex-sans-tc": ["@ibm/plex-sans-tc@1.1.1", "https://registry.npmmirror.com/@ibm/plex-sans-tc/-/plex-sans-tc-1.1.1.tgz", { "dependencies": { "@ibm/telemetry-js": "^1.6.1" }, "hasInstallScript": true }, "sha512-pM4DfRkKL4Vqrew/GDrqfXe1sqAcLuYR49Xks0yCAVQHhoMna0yJ5sV3KfC542h455oAK3XrH9CtSd0sfq+u9Q=="],
 
-    "@fontsource/poppins": ["@fontsource/poppins@5.3.1", "https://registry.npmmirror.com/@fontsource/poppins/-/poppins-5.3.1.tgz", {}, "sha512-sH7ktN6Hs8VatX6SgvQCVDXk3HonZZNMPhjJT3PaY/4qhzDWKDcqydQG/550sqbjiSLrEqHTsr0EnAT+zcgq/A=="],
+    "@ibm/telemetry-js": ["@ibm/telemetry-js@1.12.0", "https://registry.npmmirror.com/@ibm/telemetry-js/-/telemetry-js-1.12.0.tgz", { "bin": { "ibmtelemetry": "dist/collect.js" } }, "sha512-tNgmk2k8loNDTnPInlu7yMP9YOCr9UMwSnXN7SCEsGIV8xHfTawhXlDnp1PV0Lbv+2GoLQKSgkShlJeGPi4jTg=="],
 
     "@img/colour": ["@img/colour@1.1.0", "https://registry.npmmirror.com/@img/colour/-/colour-1.1.0.tgz", {}, "sha512-Td76q7j57o/tLVdgS746cYARfSyxk8iEfRxewL9h4OMzYhbW4TAcppl0mT4eyqXddh6L/jwoM75mo7ixa/pCeQ=="],
 

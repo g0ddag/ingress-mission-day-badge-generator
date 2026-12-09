@@ -1,32 +1,20 @@
-import "@fontsource/noto-serif/600.css";
-import "@fontsource/noto-serif-hk/600.css";
-import "@fontsource/noto-serif-jp/600.css";
-import "@fontsource/noto-serif-sc/600.css";
-import "@fontsource/poppins/400.css";
-import "@fontsource/poppins/500.css";
-import "@fontsource/poppins/600.css";
-import "@fontsource/poppins/700.css";
 import { createTheme } from "@mui/material/styles";
 
 /**
- * Soft journal-app style: elevated panels with big rounded corners, Noto Serif for headlines in every
- * language, Poppins for everything else, pill buttons and chips. Orbitron is reserved for the badge.
+ * Soft journal-app style: elevated panels with big rounded corners, pill buttons and chips, and one type
+ * family everywhere: IBM Plex Sans, with IBM Plex Sans TC / SC / JP for Chinese and Japanese (src/fonts.ts).
+ * Orbitron is reserved for the badge.
  *
- * --cjk / --cjk-serif are set per language (html[lang], or any element with its own lang) so Chinese and
- * Japanese get the matching Noto Serif in headings and native sans fonts in body text. Every font is
- * self-hosted (the CSP allows fonts from 'self' only); the CJK ones are split by unicode-range, so only
- * the slices a page actually shows are downloaded.
+ * --cjk is set per language (html[lang], or any element with its own lang, such as the language menu) so
+ * CJK text uses the matching Plex face, then the system's native font while it loads.
+ * zh-Hant follows Hong Kong: the page is tagged zh-Hant-HK and PingFang HK is the first fallback.
  */
-export const SANS = '"Poppins", var(--cjk), -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif';
-export const SERIF = '"Noto Serif", var(--cjk-serif), Georgia, serif';
-
-/** zh-Hant follows Hong Kong: the HK faces come first, and the page is tagged zh-Hant-HK. */
 const CJK = {
-  "zh-Hans": ['"PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans SC", "Noto Sans CJK SC"', '"Noto Serif SC"'],
-  "zh-Hant": ['"PingFang HK", "PingFang TC", "Microsoft JhengHei", "Noto Sans HK", "Noto Sans CJK HK", "Noto Sans TC"', '"Noto Serif HK"'],
-  ja: ['"Hiragino Sans", "Hiragino Kaku Gothic ProN", "Yu Gothic UI", Meiryo, "Noto Sans JP", "Noto Sans CJK JP"', '"Noto Serif JP"'],
+  "zh-Hans": '"IBM Plex Sans SC", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans SC"',
+  "zh-Hant": '"IBM Plex Sans TC", "PingFang HK", "PingFang TC", "Microsoft JhengHei", "Noto Sans HK"',
+  ja: '"IBM Plex Sans JP", "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Yu Gothic UI", Meiryo, "Noto Sans JP"',
 } as const;
-const cjkVars = (l: keyof typeof CJK) => ({ "--cjk": CJK[l][0], "--cjk-serif": CJK[l][1] });
+export const SANS = '"IBM Plex Sans", var(--cjk), -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif';
 const forLang = (l: string) => `html:lang(${l}), body [lang]:lang(${l})`;
 
 /**
@@ -51,8 +39,7 @@ export const COLORS = {
   },
 } as const;
 
-// Only the 600 weight is loaded; font-synthesis: none keeps a fallback face from being faux-bolded.
-const HEADING = { fontFamily: SERIF, fontWeight: 600, fontSynthesis: "none" };
+const HEADING = { fontWeight: 600 };
 
 export const theme = createTheme({
   cssVariables: { colorSchemeSelector: "class" },
@@ -105,14 +92,14 @@ export const theme = createTheme({
     MuiCssBaseline: {
       styleOverrides: () => ({
         // English falls back to the system sans; the CJK stacks only kick in for those languages.
-        html: { "--cjk": "system-ui", "--cjk-serif": "serif" },
-        [forLang("en")]: { "--cjk": "system-ui", "--cjk-serif": "serif" },
-        [forLang("zh-Hans")]: cjkVars("zh-Hans"),
-        [forLang("zh-Hant")]: cjkVars("zh-Hant"),
-        [forLang("ja")]: cjkVars("ja"),
+        html: { "--cjk": "system-ui" },
+        [forLang("en")]: { "--cjk": "system-ui" },
+        [forLang("zh-Hans")]: { "--cjk": CJK["zh-Hans"] },
+        [forLang("zh-Hant")]: { "--cjk": CJK["zh-Hant"] },
+        [forLang("ja")]: { "--cjk": CJK.ja },
         // An element with its own lang (the language menu) re-resolves the font stack with its own --cjk.
         "body [lang]": { fontFamily: SANS },
-        ":root": { "--serif": SERIF, "--surface": COLORS.light.surface, "--strip": COLORS.light.strip, "--border": COLORS.light.border, "--accent": COLORS.light.brand, "--accent-rgb": COLORS.light.brandRgb, "--container": COLORS.light.container, "--on-container": COLORS.light.onContainer },
+        ":root": { "--surface": COLORS.light.surface, "--strip": COLORS.light.strip, "--border": COLORS.light.border, "--accent": COLORS.light.brand, "--accent-rgb": COLORS.light.brandRgb, "--container": COLORS.light.container, "--on-container": COLORS.light.onContainer },
         ".dark": { "--surface": COLORS.dark.surface, "--strip": COLORS.dark.strip, "--border": COLORS.dark.border, "--accent": COLORS.dark.brand, "--accent-rgb": COLORS.dark.brandRgb, "--container": COLORS.dark.container, "--on-container": COLORS.dark.onContainer },
         body: { WebkitFontSmoothing: "antialiased", MozOsxFontSmoothing: "grayscale" },
         "::selection": { background: "rgba(var(--accent-rgb),.25)" },
