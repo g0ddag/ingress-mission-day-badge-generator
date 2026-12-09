@@ -7,16 +7,20 @@ import { zhHant } from "./zh-Hant";
 
 export type Lang = "en" | "zh-Hans" | "zh-Hant" | "ja";
 
-/** Shown in the language menu, each in its own language. English is the default. */
-export const LANGS: { value: Lang; label: string; short: string }[] = [
-  { value: "en", label: "English", short: "EN" },
-  { value: "zh-Hans", label: "简体中文", short: "简" },
-  { value: "zh-Hant", label: "繁體中文", short: "繁" },
-  { value: "ja", label: "日本語", short: "日" },
+/**
+ * Shown in the language menu, each in its own language. English is the default.
+ * `tag` is the BCP 47 tag put on the page: Traditional Chinese follows Hong Kong usage and glyph forms.
+ */
+export const LANGS: { value: Lang; tag: string; label: string; short: string }[] = [
+  { value: "en", tag: "en", label: "English", short: "EN" },
+  { value: "zh-Hans", tag: "zh-Hans", label: "简体中文", short: "简" },
+  { value: "zh-Hant", tag: "zh-Hant-HK", label: "繁體中文", short: "繁" },
+  { value: "ja", tag: "ja", label: "日本語", short: "日" },
 ];
 
 const DICTS: Record<Lang, Dict> = { en, "zh-Hans": zhHans, "zh-Hant": zhHant, ja };
 export const LANG_KEY = "md-lang";
+export const langTag = (lang: Lang) => LANGS.find((l) => l.value === lang)!.tag;
 const isLang = (v: unknown): v is Lang => LANGS.some((l) => l.value === v);
 
 /** ?lang=ja in the URL wins, then the saved choice, then English. The browser language is not used. */
@@ -35,7 +39,7 @@ function initialLang(): Lang {
 export const useLang = create<{ lang: Lang }>(() => ({ lang: initialLang() }));
 
 function apply(lang: Lang) {
-  document.documentElement.lang = lang;
+  document.documentElement.lang = langTag(lang);
 }
 apply(useLang.getState().lang);
 

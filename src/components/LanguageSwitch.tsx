@@ -37,7 +37,7 @@ export function LanguageSwitch() {
           }}
         >
           <TranslateRounded sx={{ fontSize: 18 }} />
-          <span lang={current.value}>{current.short}</span>
+          <span lang={current.tag}>{current.short}</span>
         </ButtonBase>
       </Tooltip>
       <Menu
@@ -51,7 +51,7 @@ export function LanguageSwitch() {
         {LANGS.map((l) => (
           <MenuItem
             key={l.value}
-            lang={l.value}
+            lang={l.tag}
             selected={l.value === lang}
             onClick={() => {
               setLang(l.value);

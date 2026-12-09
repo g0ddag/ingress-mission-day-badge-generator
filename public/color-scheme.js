@@ -12,6 +12,7 @@
     var langs = ["en", "zh-Hans", "zh-Hant", "ja"];
     var lang = new URL(location.href).searchParams.get("lang");
     if (langs.indexOf(lang) < 0) lang = localStorage.getItem("md-lang");
-    if (langs.indexOf(lang) >= 0) document.documentElement.lang = lang;
+    // Same BCP 47 tags as LANGS in src/i18n: Traditional Chinese follows Hong Kong.
+    if (langs.indexOf(lang) >= 0) document.documentElement.lang = lang === "zh-Hant" ? "zh-Hant-HK" : lang;
   } catch (e) {}
 })();
