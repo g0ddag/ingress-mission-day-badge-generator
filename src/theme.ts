@@ -1,4 +1,7 @@
-import "@fontsource/dm-serif-display/400.css";
+import "@fontsource/noto-serif/600.css";
+import "@fontsource/noto-serif-hk/600.css";
+import "@fontsource/noto-serif-jp/600.css";
+import "@fontsource/noto-serif-sc/600.css";
 import "@fontsource/poppins/400.css";
 import "@fontsource/poppins/500.css";
 import "@fontsource/poppins/600.css";
@@ -6,26 +9,24 @@ import "@fontsource/poppins/700.css";
 import { createTheme } from "@mui/material/styles";
 
 /**
- * Soft journal-app style: elevated panels with big rounded corners, a display
- * serif for headlines, Poppins for everything else, pill buttons and chips.
- * Orbitron is reserved for the badge.
+ * Soft journal-app style: elevated panels with big rounded corners, Noto Serif for headlines in every
+ * language, Poppins for everything else, pill buttons and chips. Orbitron is reserved for the badge.
+ *
+ * --cjk / --cjk-serif are set per language (html[lang], or any element with its own lang) so Chinese and
+ * Japanese get the matching Noto Serif in headings and native sans fonts in body text. Every font is
+ * self-hosted (the CSP allows fonts from 'self' only); the CJK ones are split by unicode-range, so only
+ * the slices a page actually shows are downloaded.
  */
-// --cjk is set per language (html[lang], or any element with its own lang) so Chinese and Japanese get native sans fonts after Poppins / DM Serif Display.
 export const SANS = '"Poppins", var(--cjk), -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif';
-export const SERIF = '"DM Serif Display", var(--cjk), Georgia, serif';
+export const SERIF = '"Noto Serif", var(--cjk-serif), Georgia, serif';
 
-/**
- * Native CJK sans stacks. Headings use these too: CJK serifs (Songti, Mincho) at DM Serif Display's
- * single 400 weight look thin and spindly, so CJK headings are set in the sans at 600 instead
- * (--heading-weight). font-synthesis: none keeps DM Serif Display from being faux-bolded by that weight.
- * zh-Hant follows Hong Kong: PingFang HK / Noto Sans HK first, and the page is tagged zh-Hant-HK.
- */
+/** zh-Hant follows Hong Kong: the HK faces come first, and the page is tagged zh-Hant-HK. */
 const CJK = {
-  "zh-Hans": '"PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans SC", "Noto Sans CJK SC"',
-  "zh-Hant": '"PingFang HK", "PingFang TC", "Microsoft JhengHei", "Noto Sans HK", "Noto Sans CJK HK", "Noto Sans TC"',
-  ja: '"Hiragino Sans", "Hiragino Kaku Gothic ProN", "Yu Gothic UI", Meiryo, "Noto Sans JP", "Noto Sans CJK JP"',
+  "zh-Hans": ['"PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans SC", "Noto Sans CJK SC"', '"Noto Serif SC"'],
+  "zh-Hant": ['"PingFang HK", "PingFang TC", "Microsoft JhengHei", "Noto Sans HK", "Noto Sans CJK HK", "Noto Sans TC"', '"Noto Serif HK"'],
+  ja: ['"Hiragino Sans", "Hiragino Kaku Gothic ProN", "Yu Gothic UI", Meiryo, "Noto Sans JP", "Noto Sans CJK JP"', '"Noto Serif JP"'],
 } as const;
-const cjkVars = (l: keyof typeof CJK) => ({ "--cjk": CJK[l], "--heading-weight": 600 });
+const cjkVars = (l: keyof typeof CJK) => ({ "--cjk": CJK[l][0], "--cjk-serif": CJK[l][1] });
 const forLang = (l: string) => `html:lang(${l}), body [lang]:lang(${l})`;
 
 /**
@@ -50,7 +51,8 @@ export const COLORS = {
   },
 } as const;
 
-const HEADING = { fontFamily: SERIF, fontWeight: "var(--heading-weight)" as unknown as number, fontSynthesis: "none" };
+// Only the 600 weight is loaded; font-synthesis: none keeps a fallback face from being faux-bolded.
+const HEADING = { fontFamily: SERIF, fontWeight: 600, fontSynthesis: "none" };
 
 export const theme = createTheme({
   cssVariables: { colorSchemeSelector: "class" },
@@ -103,8 +105,8 @@ export const theme = createTheme({
     MuiCssBaseline: {
       styleOverrides: () => ({
         // English falls back to the system sans; the CJK stacks only kick in for those languages.
-        html: { "--cjk": "system-ui", "--heading-weight": 400 },
-        [forLang("en")]: { "--cjk": "system-ui", "--heading-weight": 400 },
+        html: { "--cjk": "system-ui", "--cjk-serif": "serif" },
+        [forLang("en")]: { "--cjk": "system-ui", "--cjk-serif": "serif" },
         [forLang("zh-Hans")]: cjkVars("zh-Hans"),
         [forLang("zh-Hant")]: cjkVars("zh-Hant"),
         [forLang("ja")]: cjkVars("ja"),
