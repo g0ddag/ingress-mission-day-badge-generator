@@ -54,7 +54,8 @@ function ColorPicker({ label, value, colors, onChange }: { label: string; value:
       <Typography variant="body2" color="text.secondary" sx={{ mb: 1 }}>
         {label}
       </Typography>
-      <Stack direction="row" spacing={1} sx={{ alignItems: "center" }}>
+      {/* Swatches keep their size; on narrow screens the hex value wraps to its own line instead of squeezing them. */}
+      <Stack direction="row" useFlexGap sx={{ alignItems: "center", flexWrap: "wrap", gap: 1, "& > button, & > label": { flex: "none" } }}>
         {colors.map((c) => (
           <Box
             key={c}
@@ -187,14 +188,15 @@ function PhotoTab() {
                 />
               </Box>
             </Stack>
-            <Stack direction="row" sx={{ gap: 1, flexWrap: "wrap" }}>
+            {/* Equal widths: four columns, or 2 × 2 on phones where four would not fit "Reset" with its icon. */}
+            <Box sx={{ display: "grid", gridTemplateColumns: { xs: "repeat(2, minmax(0, 1fr))", sm: "repeat(4, minmax(0, 1fr))" }, gap: 1, "& .MuiButton-root": { whiteSpace: "nowrap", paddingInline: 1 } }}>
               <Button variant="outlined" size="small" onClick={actions.fill}>{t("photo.fill")}</Button>
               <Button variant="outlined" size="small" onClick={actions.fit}>{t("photo.fit")}</Button>
               <Button variant="outlined" size="small" onClick={actions.center}>{t("photo.center")}</Button>
               <Button variant="outlined" size="small" onClick={actions.reset} startIcon={<RestartAltRounded />}>
                 {t("common.reset")}
               </Button>
-            </Stack>
+            </Box>
             <Checks checks={itemChecks(s, item)} />
           </>
         )}

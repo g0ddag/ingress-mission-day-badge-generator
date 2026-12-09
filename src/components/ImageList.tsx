@@ -284,7 +284,8 @@ function Row(p: {
                 select(item.id, "toggle");
               }}
               slotProps={{ input: { "aria-label": t("images.selectOne", { name: item.name }) } }}
-              sx={{ position: "absolute", top: 4, right: 4, p: 0.25 }}
+              // Touch: a 36px hit area around the same 18px dot.
+              sx={{ position: "absolute", top: 4, right: 4, p: 0.25, [TOUCH]: { top: -5, right: -5, p: "9px" } }}
             />
           )}
           {p.compact && (

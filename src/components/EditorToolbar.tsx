@@ -99,6 +99,8 @@ export function EditorToolbar() {
             gap: "4px 2px",
             width: "100%",
             "& .MuiDivider-root": { display: "none" },
+            // Tooltip wrappers (<span>) must fill their cell, or the button inside shrinks to its icon.
+            "& > span": { display: "grid", placeItems: "center", width: "100%" },
             "& .MuiIconButton-root, & .MuiToggleButton-root": { width: "100%", maxWidth: SIZE.touch, height: "auto", aspectRatio: "1" },
           },
           "& > *": { flex: "none" },
