@@ -64,7 +64,7 @@ export function EditorToolbar() {
   const guides = useStore((s) => s.guides);
   const snap = useStore((s) => s.snap);
   const ready = active?.status === "ready";
-  const zoom = ready && tpl ? `${Math.round((active.transform.scale / coverScale(active, tpl.imageArea, 0)) * 100)}%` : "—";
+  const zoom = ready && tpl ? `${Math.round((active.transform.scale / coverScale(active, tpl.imageArea, 0)) * 100)}%` : "-";
   const set = useStore.setState;
 
   return (
