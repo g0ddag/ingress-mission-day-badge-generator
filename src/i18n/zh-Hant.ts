@@ -1,7 +1,7 @@
 import type { Dict } from "./en";
 
 /**
- * 繁體中文 (香港). Hong Kong usage and punctuation: UI terms follow Apple / Google / Microsoft zh-HK conventions,
+ * 繁體中文 (香港). Hong Kong usage and punctuation: UI terms follow Apple zh-HK (拖移, 還原, 反轉, 解像度), everyday HK words where they differ (大階),
  * full-width punctuation （），「」 around Chinese text. Product and trademark names stay in English.
  */
 export const zhHant: Dict = {
@@ -33,15 +33,15 @@ export const zhHant: Dict = {
   "images.deleteSelected": "刪除所選項目",
   "images.count_one": "{n} 張圖片",
   "images.count_other": "{n} 張圖片",
-  "images.reorderHint": "拖曳以重新排列 · 按住 {mod} 或 {shift} 再按一下可選取多張",
+  "images.reorderHint": "拖移以重新排列 · 按住 {mod} 或 {shift} 再按一下可選取多張",
   "images.badgeFor": "{name} 的徽章",
-  "images.dragToReorder": "{name} · 拖曳以重新排列",
+  "images.dragToReorder": "{name} · 拖移以重新排列",
   "images.decoding": "正在解碼…",
   "images.remove": "刪除 {name}",
   "images.selectOne": "選取 {name}",
   "preview.badge": "徽章預覽",
 
-  "stage.aria": "徽章編輯器。拖曳以移動相片，捲動以縮放，按住 {alt} 再捲動以旋轉。",
+  "stage.aria": "徽章編輯器。拖移以移動相片，捲動以縮放，按住 {alt} 再捲動以旋轉。",
   "stage.startHere": "從這裡開始",
   "stage.dropPhoto": "拖放相片",
   "stage.orPaste": "或用 {key} 貼上",
@@ -53,17 +53,17 @@ export const zhHant: Dict = {
   "toolbar.zoomIn": "放大（+）",
   "toolbar.rotateLeft": "向左旋轉 90°（{key}）",
   "toolbar.rotateRight": "向右旋轉 90°（{key}）",
-  "toolbar.flipH": "水平翻轉（H）",
-  "toolbar.flipV": "垂直翻轉（V）",
+  "toolbar.flipH": "水平反轉（H）",
+  "toolbar.flipV": "垂直反轉（V）",
   "toolbar.fill": "填滿圖片區域（F）",
   "toolbar.fit": "顯示整張相片（G）",
   "toolbar.center": "置中（C）",
-  "toolbar.undo": "復原（{key}）",
+  "toolbar.undo": "還原（{key}）",
   "toolbar.redo": "重做（{key}）",
   "toolbar.ghost": "顯示畫框外的部分",
   "toolbar.guides": "參考線",
-  "toolbar.snap": "對齊中心和邊緣（按住 {alt} 可暫時關閉）",
-  "toolbar.hint": "拖曳以移動 · 捲動或雙指開合以縮放 · {alt}+捲動或雙指旋轉 · 按兩下以填滿",
+  "toolbar.snap": "貼齊中心和邊緣（按住 {alt} 可暫時關閉）",
+  "toolbar.hint": "拖移以移動 · 捲動或雙指開合以縮放 · {alt}+捲動或雙指旋轉 · 按兩下以填滿",
 
   "tab.photo": "相片",
   "tab.text": "文字",
@@ -81,8 +81,8 @@ export const zhHant: Dict = {
   "color.custom": "自訂顏色",
   "text.title": "文字",
   "text.eventName": "城市 / 活動名稱",
-  "text.allCaps": "全部大寫",
-  "text.weight": "字重",
+  "text.allCaps": "全部大階",
+  "text.weight": "粗細",
   "text.size": "大小",
   "text.letterSpacing": "字距",
   "text.verticalPosition": "垂直位置",
@@ -103,7 +103,7 @@ export const zhHant: Dict = {
   "slider.value": "{label}數值",
 
   "toast.dismiss": "關閉",
-  "toast.undo": "復原",
+  "toast.undo": "還原",
   "toast.textReset": "文字已重設",
   "toast.deletedOne": "已刪除 {name}",
   "toast.deletedMany": "已刪除 {n} 張圖片",
