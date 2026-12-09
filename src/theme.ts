@@ -10,16 +10,23 @@ import { createTheme } from "@mui/material/styles";
  * serif for headlines, Poppins for everything else, pill buttons and chips.
  * Orbitron is reserved for the badge.
  */
-// --cjk / --cjk-serif are set per language (html[lang]) so Chinese and Japanese get native fonts after Poppins / DM Serif Display.
+// --cjk is set per language (html[lang], or any element with its own lang) so Chinese and Japanese get native sans fonts after Poppins / DM Serif Display.
 export const SANS = '"Poppins", var(--cjk), -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif';
-export const SERIF = '"DM Serif Display", var(--cjk-serif), Georgia, serif';
+export const SERIF = '"DM Serif Display", var(--cjk), Georgia, serif';
 
+/**
+ * Native CJK sans stacks. Headings use these too: CJK serifs (Songti, Mincho) at DM Serif Display's
+ * single 400 weight look thin and spindly, so CJK headings are set in the sans at 600 instead
+ * (--heading-weight). font-synthesis: none keeps DM Serif Display from being faux-bolded by that weight.
+ * zh-Hant follows Hong Kong: PingFang HK / Noto Sans HK first, and the page is tagged zh-Hant-HK.
+ */
 const CJK = {
-  "zh-Hans": ['"PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans SC", "Noto Sans CJK SC"', '"Songti SC", "Noto Serif SC", "Noto Serif CJK SC", SimSun'],
-  "zh-Hant": ['"PingFang TC", "PingFang HK", "Microsoft JhengHei", "Noto Sans TC", "Noto Sans CJK TC"', '"Songti TC", "Noto Serif TC", "Noto Serif CJK TC", PMingLiU'],
-  ja: ['"Hiragino Sans", "Hiragino Kaku Gothic ProN", "Yu Gothic UI", Meiryo, "Noto Sans JP", "Noto Sans CJK JP"', '"Hiragino Mincho ProN", "Yu Mincho", "Noto Serif JP", "Noto Serif CJK JP"'],
+  "zh-Hans": '"PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans SC", "Noto Sans CJK SC"',
+  "zh-Hant": '"PingFang HK", "PingFang TC", "Microsoft JhengHei", "Noto Sans HK", "Noto Sans CJK HK", "Noto Sans TC"',
+  ja: '"Hiragino Sans", "Hiragino Kaku Gothic ProN", "Yu Gothic UI", Meiryo, "Noto Sans JP", "Noto Sans CJK JP"',
 } as const;
-const cjkVars = (l: keyof typeof CJK) => ({ "--cjk": CJK[l][0], "--cjk-serif": CJK[l][1] });
+const cjkVars = (l: keyof typeof CJK) => ({ "--cjk": CJK[l], "--heading-weight": 600 });
+const forLang = (l: string) => `html:lang(${l}), body [lang]:lang(${l})`;
 
 /**
  * Palette, following Google's Material 3 tonal approach:
@@ -42,6 +49,8 @@ export const COLORS = {
     success: "#81C995", warning: "#FDD663", error: "#F28B82", disabled: "#5F6368",
   },
 } as const;
+
+const HEADING = { fontFamily: SERIF, fontWeight: "var(--heading-weight)" as unknown as number, fontSynthesis: "none" };
 
 export const theme = createTheme({
   cssVariables: { colorSchemeSelector: "class" },
@@ -79,12 +88,12 @@ export const theme = createTheme({
   typography: {
     fontFamily: SANS,
     fontSize: 14,
-    h1: { fontFamily: SERIF, fontWeight: 400, letterSpacing: "-0.01em" },
-    h2: { fontFamily: SERIF, fontWeight: 400, letterSpacing: "-0.01em" },
-    h3: { fontFamily: SERIF, fontWeight: 400, letterSpacing: "-0.01em" },
-    h4: { fontFamily: SERIF, fontWeight: 400, letterSpacing: "-0.005em" },
-    h5: { fontFamily: SERIF, fontWeight: 400 },
-    h6: { fontFamily: SERIF, fontWeight: 400, fontSize: 22 },
+    h1: { ...HEADING, letterSpacing: "-0.01em" },
+    h2: { ...HEADING, letterSpacing: "-0.01em" },
+    h3: { ...HEADING, letterSpacing: "-0.01em" },
+    h4: { ...HEADING, letterSpacing: "-0.005em" },
+    h5: { ...HEADING },
+    h6: { ...HEADING, fontSize: 22 },
     subtitle1: { fontWeight: 500 },
     subtitle2: { fontWeight: 600 },
     button: { textTransform: "none", fontWeight: 500, fontSize: 14 },
@@ -93,11 +102,14 @@ export const theme = createTheme({
   components: {
     MuiCssBaseline: {
       styleOverrides: () => ({
-        // English falls back to the system sans first; the CJK stacks only kick in for those languages.
-        html: { "--cjk": "system-ui", "--cjk-serif": "serif" },
-        "html:lang(zh-Hans)": cjkVars("zh-Hans"),
-        "html:lang(zh-Hant)": cjkVars("zh-Hant"),
-        "html:lang(ja)": cjkVars("ja"),
+        // English falls back to the system sans; the CJK stacks only kick in for those languages.
+        html: { "--cjk": "system-ui", "--heading-weight": 400 },
+        [forLang("en")]: { "--cjk": "system-ui", "--heading-weight": 400 },
+        [forLang("zh-Hans")]: cjkVars("zh-Hans"),
+        [forLang("zh-Hant")]: cjkVars("zh-Hant"),
+        [forLang("ja")]: cjkVars("ja"),
+        // An element with its own lang (the language menu) re-resolves the font stack with its own --cjk.
+        "body [lang]": { fontFamily: SANS },
         ":root": { "--serif": SERIF, "--surface": COLORS.light.surface, "--strip": COLORS.light.strip, "--border": COLORS.light.border, "--accent": COLORS.light.brand, "--accent-rgb": COLORS.light.brandRgb, "--container": COLORS.light.container, "--on-container": COLORS.light.onContainer },
         ".dark": { "--surface": COLORS.dark.surface, "--strip": COLORS.dark.strip, "--border": COLORS.dark.border, "--accent": COLORS.dark.brand, "--accent-rgb": COLORS.dark.brandRgb, "--container": COLORS.dark.container, "--on-container": COLORS.dark.onContainer },
         body: { WebkitFontSmoothing: "antialiased", MozOsxFontSmoothing: "grayscale" },
