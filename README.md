@@ -7,6 +7,7 @@
 **Create submission-ready 512 × 512 PNG Ingress Mission Day badges from any photo, completely client-side.**
 
 [![Live App](https://img.shields.io/badge/live_app-md.ingress.observer-146c2e?style=flat-square&logo=googlechrome&logoColor=white)](https://md.ingress.observer/?sample)
+[![Release](https://img.shields.io/badge/release-v1.0.0-0ea5e9?style=flat-square)](CHANGELOG.md)
 [![Bun](https://img.shields.io/badge/Bun-1.4.4-f472b6?style=flat-square&logo=bun&logoColor=white)](https://bun.sh)
 [![React & MUI](https://img.shields.io/badge/React_19_·_MUI_9-007fff?style=flat-square&logo=mui&logoColor=white)](https://mui.com)
 [![Vite](https://img.shields.io/badge/Vite-8-646cff?style=flat-square&logo=vite&logoColor=white)](https://vite.dev)
@@ -49,7 +50,7 @@ Everything (image decoding, canvas compositing, quality checks, and ZIP packagin
     <th align="center">Exported 512 × 512 PNG</th>
   </tr>
   <tr>
-    <td align="center"><img src="docs/screenshots/editor-zh-hant.png" width="420" alt="Editor in Traditional Chinese (Hong Kong) in light mode"></td>
+    <td align="center"><img src="docs/screenshots/editor-zh-hant.png" width="420" alt="Editor in Traditional Chinese in light mode"></td>
     <td align="center"><img src="docs/screenshots/mobile-dark.png" width="160" alt="Mobile single-column layout in dark mode"></td>
     <td align="center"><img src="docs/screenshots/badge-sample.png" width="200" alt="Exported 512×512 PNG badge for BEIJING 2027"></td>
   </tr>
@@ -76,7 +77,7 @@ Everything (image decoding, canvas compositing, quality checks, and ZIP packagin
 - **Template-Calibrated Typography:** Bundled **Orbitron** (`Regular`, `Medium`, `Bold`, `Black`), calibrated to Niantic Spatial's reference badge (`Bold`, `38.75 px`, `6.5 px` letter spacing, `ALL CAPS` in 800 × 800 template space). Custom per-character canvas layout guarantees identical tracking across browsers, with an **Auto-fit size** button whenever a title overflows.
 - **Pre-Export Checks & Live Previews:** Real-time checks warn about uncovered gaps, upscaling above `1.3×`, missing or overflowing text, and characters unsupported by Orbitron. Live previews render at `200 px`, `84 px`, and `42 px` alongside the editor.
 - **Batch Queue & Per-Image History:** Manage multiple images with drag or keyboard reordering, `Shift`/`⌘`/`Ctrl` multi-select, up to 100 undo/redo steps per photo, undoable deletions (8 s toast) and text resets (6 s toast), and numbered ZIP export (`01-MD-<city>-<image>.png`).
-- **Four Languages & Adaptive Theme:** Switch between **English** (default), **简体中文**, **繁體中文** (Hong Kong conventions, `zh-Hant-HK`), and **日本語** via the header menu or `?lang=` (`en`, `zh-Hans`, `zh-Hant`, `ja`). Supports Light, Dark, and System themes applied before first paint via [`public/color-scheme.js`](public/color-scheme.js) to prevent theme flashing.
+- **Four Languages & Adaptive Theme:** Switch between **English** (default), **简体中文**, **繁體中文**, and **日本語** via the header menu or `?lang=` (`en`, `zh-Hans`, `zh-Hant`, `ja`). Supports Light, Dark, and System themes applied before first paint via [`public/color-scheme.js`](public/color-scheme.js) to prevent theme flashing.
 
 ---
 
