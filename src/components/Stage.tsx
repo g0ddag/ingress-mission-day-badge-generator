@@ -334,14 +334,15 @@ export function Stage({ onEmptyClick }: { onEmptyClick: () => void }) {
               {t("stage.orPaste", { key: combo(MOD, "V") })}
             </Typography>
             <Stack direction="row" sx={{ gap: 1, mt: 0.5, justifyContent: "center", "& .MuiButton-root": { whiteSpace: "nowrap" } }} onClick={(e) => e.stopPropagation()}>
-              <Button className="opt-wide" variant="outlined" size="small" onClick={onEmptyClick}>
+              {/* One strong color for the main action: choosing your own photos. The sample is secondary. */}
+              <Button className="opt-wide" variant="contained" size="small" onClick={onEmptyClick}>
                 {t("stage.choose")}
               </Button>
-              <Button variant="contained" size="small" onClick={() => void loadSample()}>
+              <Button variant="outlined" size="small" onClick={() => void loadSample()}>
                 {t("stage.trySample")}
               </Button>
             </Stack>
-            <Typography className="opt-tall" sx={{ ...labelSx, fontSize: 12, fontWeight: 400, color: "text.disabled", px: 2 }}>
+            <Typography className="opt-tall" sx={{ ...labelSx, fontSize: 13, fontWeight: 400, color: "text.secondary", px: 2 }}>
               JPEG · PNG · WebP · AVIF · GIF · TIFF · BMP · SVG · PSD
             </Typography>
           </Box>

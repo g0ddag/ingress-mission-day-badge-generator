@@ -5,6 +5,7 @@ import Box from "@mui/material/Box";
 import ButtonBase from "@mui/material/ButtonBase";
 import Tooltip from "@mui/material/Tooltip";
 import { useColorScheme } from "@mui/material/styles";
+import { SIZE } from "../theme";
 import { useT } from "../i18n";
 
 /** Light / System / Dark as a segmented pill. MUI remembers the choice (localStorage "mui-mode"). */
@@ -27,8 +28,9 @@ export function ThemeModeSwitch() {
             aria-label={o.label}
             onClick={() => setMode(o.value)}
             sx={{
-              width: { xs: 32, sm: 36 },
-              height: { xs: 32, sm: 36 },
+              // 36 + the 4px track padding on each side = 44, the header control height.
+              width: SIZE.pill,
+              height: SIZE.pill,
               borderRadius: 999,
               color: mode === o.value ? "var(--on-container)" : "text.secondary",
               bgcolor: mode === o.value ? "var(--container)" : "transparent",

@@ -27,6 +27,7 @@ import { areaCenter, coverScale, normalizeAngle } from "../lib/geometry";
 import { fileNameFor, fitTextSize, itemChecks, textChecks } from "../lib/scene";
 import { commit, resetText, selectActive, selectTemplate, setText, setTransform, TEXT_DEFAULTS, useStore } from "../lib/store";
 import { labelSx } from "./Rule";
+import { TOUCH } from "../theme";
 import { useT } from "../i18n";
 import { BadgeCanvas } from "./BadgeCanvas";
 import { Checks } from "./Checks";
@@ -63,8 +64,9 @@ function ColorPicker({ label, value, colors, onChange }: { label: string; value:
             title={c}
             onClick={() => onChange(c)}
             sx={(t) => ({
-              width: 30,
-              height: 30,
+              width: 32,
+              height: 32,
+              [TOUCH]: { width: 36, height: 36 },
               p: 0,
               borderRadius: "50%",
               cursor: "pointer",
@@ -84,8 +86,9 @@ function ColorPicker({ label, value, colors, onChange }: { label: string; value:
           title={t("color.custom")}
           sx={(t) => ({
             position: "relative",
-            width: 30,
-            height: 30,
+            width: 32,
+            height: 32,
+            [TOUCH]: { width: 36, height: 36 },
             borderRadius: "50%",
             cursor: "pointer",
             border: `1px solid ${(t.vars ?? t).palette.divider}`,

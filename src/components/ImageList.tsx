@@ -19,7 +19,11 @@ import { moveItem, removeItems, select, selectAll, useStore, type Item } from ".
 import { BadgeCanvas } from "./BadgeCanvas";
 import { labelSx } from "./Rule";
 import { combo, MOD, SHIFT } from "../lib/keys";
+import { SIZE, TOUCH } from "../theme";
 import { useT } from "../i18n";
+
+/** A compact (phone) tile: the 64px badge plus 8px padding on each side. The add tile matches it. */
+const THUMB = 80;
 
 /**
  * Image list. Click selects, Cmd/Ctrl-click toggles, Shift-click selects a range,
@@ -163,14 +167,14 @@ export function ImageList({ onAdd, horizontal }: { onAdd: () => void; horizontal
             startIcon={horizontal ? undefined : <AddRounded />}
             onClick={onAdd}
             aria-label={t("app.addImages")}
-            sx={{ borderStyle: "dashed", color: "text.secondary", minHeight: horizontal ? 88 : 52, minWidth: horizontal ? 72 : undefined, borderRadius: horizontal ? "20px" : 999 }}
+            sx={{ borderStyle: "dashed", color: "text.secondary", ...(horizontal ? { width: THUMB, height: THUMB, minWidth: 0, p: 0, borderRadius: "20px" } : { minHeight: 52, borderRadius: 999 }) }}
           >
             {horizontal ? <AddRounded /> : t("app.addImages")}
           </Button>
         </ListItem>
       </List>
       {items.length > 1 && !horizontal && (
-        <Typography sx={{ ...labelSx, fontSize: 12, fontWeight: 400, color: "text.disabled", px: 2.5, pb: 2 }}>
+        <Typography sx={{ ...labelSx, fontSize: 13, fontWeight: 400, color: "text.secondary", px: 2.5, pb: 2 }}>
           {t("images.reorderHint", { mod: MOD, shift: SHIFT })}
         </Typography>
       )}
@@ -302,8 +306,9 @@ function Row(p: {
             top: "50%",
             right: 8,
             transform: "translateY(-50%)",
-            width: 28,
-            height: 28,
+            width: 32,
+            height: 32,
+            [TOUCH]: { width: SIZE.touch, height: SIZE.touch },
             borderRadius: 999,
             color: "text.secondary",
             opacity: { xs: 1, md: p.active ? 1 : 0.55 },

@@ -25,6 +25,7 @@ import { exportActive } from "./lib/exporting";
 import { addFiles, loadSample, moveActive, removeItems, selectActive, selectAll, selectTemplate, useStore } from "./lib/store";
 import { labelSx } from "./components/Rule";
 import { LanguageSwitch } from "./components/LanguageSwitch";
+import { SIZE } from "./theme";
 import { useT } from "./i18n";
 
 const BASE = import.meta.env.BASE_URL;
@@ -176,7 +177,7 @@ export default function App() {
           </Button>
         ) : (
           <Tooltip title={t("app.addImages")}>
-            <IconButton onClick={browse} aria-label={t("app.addImages")} sx={{ bgcolor: "background.paper", border: "1px solid var(--border)", borderRadius: 999 }}>
+            <IconButton onClick={browse} aria-label={t("app.addImages")} sx={{ width: SIZE.control, height: SIZE.control, bgcolor: "background.paper", border: "1px solid var(--border)", borderRadius: 999 }}>
               <UploadFileRounded fontSize="small" />
             </IconButton>
           </Tooltip>
@@ -186,7 +187,7 @@ export default function App() {
             {t("app.downloadPng")}
           </Button>
         ) : (
-          <IconButton onClick={download} disabled={busy || !activeReady} aria-label={t("app.downloadPng")} sx={{ bgcolor: "primary.main", color: "primary.contrastText", borderRadius: 999, "&:hover": { bgcolor: "primary.dark", color: "primary.contrastText" } }}>
+          <IconButton onClick={download} disabled={busy || !activeReady} aria-label={t("app.downloadPng")} sx={{ width: SIZE.control, height: SIZE.control, bgcolor: "primary.main", color: "primary.contrastText", borderRadius: 999, "&:hover": { bgcolor: "primary.dark", color: "primary.contrastText" } }}>
             <DownloadRounded fontSize="small" />
           </IconButton>
         )}

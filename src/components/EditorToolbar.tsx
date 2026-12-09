@@ -24,6 +24,7 @@ import { actions } from "../lib/actions";
 import { coverScale } from "../lib/geometry";
 import { selectActive, selectTemplate, useStore } from "../lib/store";
 import { combo, IS_MAC, MOD, SHIFT } from "../lib/keys";
+import { SIZE, TOUCH } from "../theme";
 import { useT } from "../i18n";
 
 function Tool({ title, onClick, disabled, children }: { title: string; onClick: () => void; disabled?: boolean; children: ReactNode }) {
@@ -85,10 +86,21 @@ export function EditorToolbar() {
           border: "1px solid var(--border)",
           boxShadow: "0 8px 24px rgba(16,24,40,.08)",
           scrollbarWidth: "none",
-          "& .MuiIconButton-root, & .MuiToggleButton-root": { p: "7px" },
+          "& .MuiIconButton-root, & .MuiToggleButton-root": { p: 0, width: SIZE.pill, height: SIZE.pill, minHeight: 0, [TOUCH]: { width: SIZE.touch, height: SIZE.touch } },
           "& .MuiSvgIcon-root": { fontSize: 19 },
           "& .MuiIconButton-root": { color: "inherit", "&:hover": { bgcolor: "var(--surface)", color: "text.primary" }, "&.Mui-disabled": { color: "inherit", opacity: 0.35 } },
           "& .MuiDivider-root": { borderColor: "var(--border)" },
+          // Phones: an 8-column grid without the group dividers, so the 15 controls always sit in two rows
+          // (8 + 7) and shrink a little on narrow screens instead of wrapping into a third.
+          "@media (max-width: 599.95px)": {
+            display: "grid",
+            gridTemplateColumns: "repeat(8, minmax(0, 1fr))",
+            justifyItems: "center",
+            gap: "4px 2px",
+            width: "100%",
+            "& .MuiDivider-root": { display: "none" },
+            "& .MuiIconButton-root, & .MuiToggleButton-root": { width: "100%", maxWidth: SIZE.touch, height: "auto", aspectRatio: "1" },
+          },
           "& > *": { flex: "none" },
         }}
         role="toolbar"
@@ -145,7 +157,7 @@ export function EditorToolbar() {
         </ViewToggle>
       </Box>
       {ready && (
-        <Typography sx={{ ...labelSx, fontSize: 12, fontWeight: 400, color: "text.disabled", textAlign: "center", display: { xs: "none", md: "block" } }}>
+        <Typography sx={{ ...labelSx, fontSize: 13, fontWeight: 400, color: "text.secondary", textAlign: "center", textWrap: "balance", display: { xs: "none", md: "block" } }}>
           {t("toolbar.hint", { alt: IS_MAC ? "⌥ Option" : "Alt" })}
         </Typography>
       )}

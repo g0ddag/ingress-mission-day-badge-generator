@@ -15,6 +15,12 @@ const CJK = {
   ja: '"IBM Plex Sans JP", "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Yu Gothic UI", Meiryo, "Noto Sans JP"',
 } as const;
 export const SANS = '"IBM Plex Sans", var(--cjk), -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif';
+/**
+ * One size scale for controls, so rows line up and nothing jumps between states:
+ * header controls and medium buttons 44, pills / toolbar buttons / swatches 36 (40 on touch screens).
+ */
+export const SIZE = { control: 44, pill: 36, touch: 40 } as const;
+export const TOUCH = "@media (pointer: coarse)";
 const forLang = (l: string) => `html:lang(${l}), body [lang]:lang(${l})`;
 
 /**
@@ -110,7 +116,7 @@ export const theme = createTheme({
     MuiButton: {
       defaultProps: { disableElevation: true },
       styleOverrides: {
-        root: { borderRadius: 999, paddingInline: 22, minHeight: 42, transition: "background-color .15s, border-color .15s, transform .1s", "&:active": { transform: "scale(.98)" } },
+        root: { borderRadius: 999, paddingInline: 22, minHeight: SIZE.control, transition: "background-color .15s, border-color .15s, transform .1s", "&:active": { transform: "scale(.98)" } },
         contained: ({ theme: t }) => ({ "&:hover": { backgroundColor: (t.vars ?? t).palette.primary.dark } }),
         outlined: ({ theme: t }) => ({
           border: "1.5px solid var(--border)",
@@ -120,7 +126,7 @@ export const theme = createTheme({
         }),
         text: ({ theme: t }) => ({ color: (t.vars ?? t).palette.text.primary }),
         sizeLarge: { minHeight: 52, fontSize: 15 },
-        sizeSmall: { minHeight: 34, paddingInline: 14, fontSize: 13 },
+        sizeSmall: { minHeight: SIZE.pill, paddingInline: 14, fontSize: 13 },
       },
     },
     MuiIconButton: {
@@ -141,7 +147,8 @@ export const theme = createTheme({
           fontWeight: 500,
           fontSize: 13,
           borderRadius: 999,
-          padding: "7px 16px",
+          padding: "0 16px",
+          minHeight: SIZE.pill,
           border: "1.5px solid var(--border) !important",
           color: (t.vars ?? t).palette.text.primary,
           "&.Mui-selected, &.Mui-selected:hover": {
