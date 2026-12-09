@@ -1,5 +1,6 @@
 import { useCallback } from "react";
 import { create } from "zustand";
+import { loadFonts } from "../fonts";
 import { en, type Dict, type Key } from "./en";
 import { ja } from "./ja";
 import { zhHans } from "./zh-Hans";
@@ -40,6 +41,7 @@ export const useLang = create<{ lang: Lang }>(() => ({ lang: initialLang() }));
 
 function apply(lang: Lang) {
   document.documentElement.lang = langTag(lang);
+  loadFonts(lang);
 }
 apply(useLang.getState().lang);
 

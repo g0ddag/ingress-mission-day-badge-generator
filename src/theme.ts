@@ -1,22 +1,22 @@
 import { createTheme } from "@mui/material/styles";
 
 /**
- * Soft journal-app style: elevated panels with big rounded corners and pill buttons and chips, set in each
- * platform's own UI fonts (no web fonts: nothing to download, no font flash). Orbitron is reserved for the badge.
+ * Soft journal-app style: elevated panels with big rounded corners and pill buttons and chips, set in Noto Sans
+ * from Google Fonts (src/fonts.ts): Noto Sans for Latin, Noto Sans JP / HK / SC for Japanese and Chinese, so all
+ * four languages share one design. Orbitron is reserved for the badge.
  *
- * Latin: SF Pro (macOS / iOS), Segoe UI (Windows), Roboto (Android, ChromeOS), Noto Sans / Ubuntu / Cantarell
- * (Linux desktops). None of these has CJK glyphs, so CJK text falls through to --cjk, which is ordered per
- * language: Hiragino first would show Chinese in Japanese glyph forms, PingFang SC first would show Japanese in
- * Chinese ones. Each list names the macOS, Windows and Linux / Android font. zh-Hant follows Hong Kong.
- * --cjk is set on html[lang], and on any element with its own lang (the language menu).
+ * --cjk is ordered per language (Japanese text in Chinese glyph forms, or the reverse, looks wrong) and comes
+ * before the system Latin fonts, because Safari's -apple-system would otherwise draw CJK in its own font. Each list
+ * ends with the macOS, Windows and Linux system fonts, used while Noto loads or if Google Fonts is unreachable.
+ * --cjk is set on html[lang], and on any element with its own lang (the language menu). zh-Hant follows Hong Kong.
  */
 const CJK = {
-  ja: '"Hiragino Sans", "Hiragino Kaku Gothic ProN", "Yu Gothic UI", "Meiryo UI", Meiryo, "Noto Sans JP", "Noto Sans CJK JP"',
-  "zh-Hant": '"PingFang HK", "PingFang TC", "Microsoft JhengHei UI", "Microsoft JhengHei", "Noto Sans HK", "Noto Sans CJK HK", "Noto Sans TC", "Noto Sans CJK TC"',
-  "zh-Hans": '"PingFang SC", "Microsoft YaHei UI", "Microsoft YaHei", "Noto Sans SC", "Noto Sans CJK SC"',
+  ja: '"Noto Sans JP", "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Yu Gothic UI", "Meiryo UI", Meiryo, "Noto Sans CJK JP"',
+  "zh-Hant": '"Noto Sans HK", "PingFang HK", "PingFang TC", "Microsoft JhengHei UI", "Microsoft JhengHei", "Noto Sans CJK HK", "Noto Sans TC"',
+  "zh-Hans": '"Noto Sans SC", "PingFang SC", "Microsoft YaHei UI", "Microsoft YaHei", "Noto Sans CJK SC"',
 } as const;
 const CJK_EN = `${CJK.ja}, ${CJK["zh-Hant"]}, ${CJK["zh-Hans"]}`; // English pages show no CJK except the language menu, which sets its own lang.
-export const SANS = '-apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", Roboto, "Noto Sans", Ubuntu, Cantarell, "Helvetica Neue", Arial, var(--cjk), sans-serif';
+export const SANS = '"Noto Sans", var(--cjk), -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Ubuntu, Cantarell, "Helvetica Neue", Arial, sans-serif';
 const forLang = (l: string) => `html:lang(${l}), body [lang]:lang(${l})`;
 
 /**

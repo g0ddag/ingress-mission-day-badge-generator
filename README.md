@@ -240,7 +240,7 @@ ingress-mission-day-badge-generator/
 │   │   └── actions.ts      # Zoom / rotate / flip / fill / fit / center shared by toolbar and keys
 │   ├── components/         # Stage (pointer & wheel gestures, snapping), ImageList, Inspector, EditorToolbar, …
 │   ├── i18n/               # en (default) · zh-Hans · zh-Hant · ja dictionaries, t() / useT(), language store
-│   ├── theme.ts            # MUI theme: light & dark palettes, system UI font stack, per-language CJK order
+│   ├── theme.ts            # MUI theme: light & dark palettes, Noto Sans + Noto Sans JP / HK / SC, per-language CJK order
 │   └── App.tsx             # Layout, drag-and-drop, paste, keyboard shortcuts
 ├── server.ts               # Optional Bun static server with SPA fallback & security headers
 └── wrangler.toml           # Cloudflare Workers static assets & custom domain
@@ -256,7 +256,7 @@ ingress-mission-day-badge-generator/
 
 ## Security & Privacy
 
-- No image data leaves the browser: no uploads and no analytics in the app code. The only outside origin the Cloudflare CSP allows is Cloudflare Web Analytics (`static.cloudflareinsights.com`), which Cloudflare injects only if Web Analytics is turned on for the site.
+- No image data leaves the browser: no uploads and no analytics in the app code. The CSP allows two outside services. Google Fonts serves the UI font, Noto Sans: CSS from `fonts.googleapis.com` and font files from `fonts.gstatic.com`, so Google sees the visitor's IP address and the page that asked. Cloudflare Web Analytics (`static.cloudflareinsights.com`) is the other, and Cloudflare injects it only if Web Analytics is turned on for the site.
 - Saved state is limited to settings in `localStorage` (key `md-badge-studio:v2`), the theme choice (`mui-mode`) and the language (`md-lang`).
 - The CSP in `public/_headers` and `server.ts` sets `default-src 'self'`, disallows inline scripts, `eval` and WebAssembly, blocks web workers (`worker-src 'none'`), and blocks framing (`frame-ancestors 'none'`).
 
@@ -264,6 +264,6 @@ ingress-mission-day-badge-generator/
 
 ## License & Disclaimer
 
-The source code and the sample artwork are licensed under the [MIT License](LICENSE). Orbitron is under the [SIL Open Font License](public/fonts/OFL.txt). The Mission Day template belongs to Niantic Spatial, Inc. and is not covered by the MIT License; see [NOTICE](NOTICE).
+The source code and the sample artwork are licensed under the [MIT License](LICENSE). Orbitron is under the [SIL Open Font License](public/fonts/OFL.txt). Noto Sans, loaded from Google Fonts, is under the SIL Open Font License too. The Mission Day template belongs to Niantic Spatial, Inc. and is not covered by the MIT License; see [NOTICE](NOTICE).
 
 **Ingress Mission Day Badge Generator** is an unofficial community project and is not affiliated with, endorsed by, or sponsored by Niantic Spatial. *Ingress*, *Ingress Mission Day* and the associated artwork are trademarks and property of Niantic Spatial, Inc.
