@@ -198,7 +198,7 @@ Deploy manually:
 bun run deploy
 ```
 
-Or automatically via [`.github/workflows/deploy.yml`](.github/workflows/deploy.yml), which installs, typechecks, and builds on every push/PR and deploys `main` when configured with:
+Or automatically via [`.github/workflows/deploy.yml`](.github/workflows/deploy.yml), which installs, typechecks, and builds on every push/PR and deploys `master` when configured with:
 
 | Name | Type | Description |
 | --- | --- | --- |
