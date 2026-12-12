@@ -158,7 +158,8 @@ export default function App() {
   return (
     <Box sx={{ display: "flex", flexDirection: "column", height: { md: "100dvh" }, minHeight: "100dvh", p: { xs: 1.5, md: 2.5 }, gap: { xs: 1.5, md: 2 } }}>
       <Box component="header" sx={{ flex: "none", display: "flex", flexWrap: { xs: "wrap", sm: "nowrap" }, alignItems: "center", columnGap: { xs: 1, sm: 2 }, rowGap: 1.5, px: { xs: 0.5, md: 1 } }}>
-        <Box component="img" src={`${BASE}brand/logo-256.webp`} alt="" sx={{ width: { xs: 44, md: 52 }, height: { xs: 44, md: 52 }, flex: "none" }} />
+        <Box component="img" src={`${BASE}brand/logo-256.webp`} alt="" sx={(t) => ({ width: { xs: 44, md: 52 }, height: { xs: 44, md: 52 }, flex: "none", ...t.applyStyles("dark", { display: "none" }) })} />
+        <Box component="img" src={`${BASE}brand/logo-256-dark.webp`} alt="" sx={(t) => ({ display: "none", width: { xs: 44, md: 52 }, height: { xs: 44, md: 52 }, flex: "none", ...t.applyStyles("dark", { display: "block" }) })} />
         <Box sx={{ minWidth: 0, flex: 1, flexBasis: { xs: "calc(100% - 56px)", sm: "auto" } }}>
           <Typography component="h1" variant="h4" sx={{ fontSize: { xs: 24, sm: 26, md: 28, lg: 32 }, lineHeight: 1.25, textWrap: "balance" }}>
             Ingress Mission Day Badge Generator
