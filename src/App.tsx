@@ -10,7 +10,7 @@ import Stack from "@mui/material/Stack";
 import Tooltip from "@mui/material/Tooltip";
 import Typography from "@mui/material/Typography";
 import useMediaQuery from "@mui/material/useMediaQuery";
-import { useTheme } from "@mui/material/styles";
+import { useColorScheme, useTheme } from "@mui/material/styles";
 import { useEffect, useRef, useState } from "react";
 import { EditorToolbar } from "./components/EditorToolbar";
 import { ImageList } from "./components/ImageList";
@@ -39,6 +39,15 @@ export default function App() {
   const busy = useStore((s) => s.busy);
   const activeReady = useStore((s) => selectActive(s)?.status === "ready");
   const theme = useTheme();
+  // The tab icon follows the theme in use: sunset by day, moonrise at night.
+  const { mode, systemMode } = useColorScheme();
+  const dark = (mode === "system" ? systemMode : mode) === "dark";
+  useEffect(() => {
+    document.querySelectorAll<HTMLLinkElement>('link[rel="icon"]').forEach((link) => {
+      const png = link.type === "image/png";
+      link.href = dark ? (png ? "/brand/favicon-48-dark.png" : "/favicon-dark.ico") : png ? "/brand/favicon-48.png" : "/favicon.ico";
+    });
+  }, [dark]);
   const t = useT();
   // Three columns and text buttons only from lg (1200px); below that the editor column would be too narrow.
   const large = useMediaQuery(theme.breakpoints.up("lg"));
