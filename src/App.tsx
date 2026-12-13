@@ -45,7 +45,8 @@ export default function App() {
   useEffect(() => {
     document.querySelectorAll<HTMLLinkElement>('link[rel="icon"]').forEach((link) => {
       const png = link.type === "image/png";
-      link.href = dark ? (png ? "/brand/favicon-48-dark.png" : "/favicon-dark.ico") : png ? "/brand/favicon-48.png" : "/favicon.ico";
+      // The ?v= suffix makes browsers fetch a redrawn icon instead of the copy they keep; raise it when the icon changes.
+      link.href = `${dark ? (png ? "/brand/favicon-48-dark.png" : "/favicon-dark.ico") : png ? "/brand/favicon-48.png" : "/favicon.ico"}?v=3`;
     });
   }, [dark]);
   const t = useT();
