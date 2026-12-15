@@ -247,10 +247,10 @@ export default function App() {
           {t("app.trademark")}
         </Typography>
         <Stack direction="row" spacing={1.5} sx={{ alignItems: "center", flex: "none" }}>
-          <Link href={`https://github.com/g0ddag/ingress-mission-day-badge-generator/releases/tag/v${__APP_VERSION__}`} target="_blank" rel="noopener" color="text.secondary" underline="hover" sx={{ ...labelSx, fontSize: 12, fontFamily: "ui-monospace, SFMono-Regular, Menlo, monospace" }}>
+          <Link href={`https://github.com/anomvc/ingress-mission-day-badge-generator/releases/tag/v${__APP_VERSION__}`} target="_blank" rel="noopener" color="text.secondary" underline="hover" sx={{ ...labelSx, fontSize: 12, fontFamily: "ui-monospace, SFMono-Regular, Menlo, monospace" }}>
             v{__APP_VERSION__}
           </Link>
-          <Link href="https://github.com/g0ddag/ingress-mission-day-badge-generator" target="_blank" rel="noopener" color="text.secondary" underline="hover" sx={{ ...labelSx, fontSize: 12, flex: "none" }}>
+          <Link href="https://github.com/anomvc/ingress-mission-day-badge-generator" target="_blank" rel="noopener" color="text.secondary" underline="hover" sx={{ ...labelSx, fontSize: 12, flex: "none" }}>
             {t("app.source")}
           </Link>
         </Stack>

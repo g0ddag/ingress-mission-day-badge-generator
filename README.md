@@ -168,7 +168,7 @@ Every surface (the main canvas, queue thumbnails, 200 / 84 / 42 px previews, and
 ### Setup & Commands
 
 ```sh
-git clone https://github.com/g0ddag/ingress-mission-day-badge-generator.git
+git clone https://github.com/anomvc/ingress-mission-day-badge-generator.git
 cd ingress-mission-day-badge-generator
 bun install --frozen-lockfile
 ```
