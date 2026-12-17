@@ -1,6 +1,6 @@
 {
   "name": "md-badge-generator",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "private": true,
   "type": "module",
   "description": "Ingress Mission Day badge generator: 512x512 PNG badges from any image, rendered in the browser.",
