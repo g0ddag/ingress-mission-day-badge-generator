@@ -229,7 +229,7 @@ export default function App() {
             display: "grid",
             gap: { xs: 1.5, md: 2 },
             // Phone: one column. Medium (900–1199px): image strip above the editor, settings on the right. Large: three columns.
-            gridTemplateColumns: { xs: "1fr", md: "minmax(0,1fr) 340px", lg: "280px minmax(0,1fr) 360px" },
+            gridTemplateColumns: { xs: "1fr", md: "minmax(0,1fr) 340px", lg: "260px minmax(0,1fr) 340px", xl: "280px minmax(0,1fr) 360px" },
             gridTemplateRows: { md: "auto minmax(0,1fr)", lg: "minmax(0,1fr)" },
             gridTemplateAreas: { xs: '"list" "stage" "inspector"', md: '"list inspector" "stage inspector"', lg: '"list stage inspector"' },
           }}

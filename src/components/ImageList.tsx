@@ -137,7 +137,7 @@ export function ImageList({ onAdd, horizontal }: { onAdd: () => void; horizontal
         sx={{
           flex: 1,
           overflow: "auto",
-          px: { xs: 1.5, md: 2 },
+          px: { xs: 1.5, xl: 2 },
           pt: 0.5,
           pb: 2,
           display: "flex",
@@ -232,9 +232,9 @@ function Row(p: {
         aria-current={p.active}
         title={item.error ?? t("images.dragToReorder", { name: item.name })}
         sx={(t) => ({
-          gap: p.compact ? 0 : 1.25,
+          gap: p.compact ? 0 : 1,
           // Right padding reserves room for the delete button, which sits inside the card.
-          p: p.compact ? 1 : "12px 42px 12px 12px",
+          p: p.compact ? 1 : "12px 38px 12px 10px",
           borderRadius: "14px",
           bgcolor: "var(--surface)",
           cursor: p.dragging ? "grabbing" : "grab",

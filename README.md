@@ -7,7 +7,7 @@
 **Create submission-ready 512 × 512 PNG Ingress Mission Day badges from any photo, completely client-side.**
 
 [![Live App](https://img.shields.io/badge/live_app-md.ingress.observer-146c2e?style=flat-square&logo=googlechrome&logoColor=white)](https://md.ingress.observer/?sample)
-[![Release](https://img.shields.io/badge/release-v1.1.0-0ea5e9?style=flat-square)](CHANGELOG.md)
+[![Release](https://img.shields.io/badge/release-v1.1.1-0ea5e9?style=flat-square)](CHANGELOG.md)
 [![Bun](https://img.shields.io/badge/Bun-1.4.4-f472b6?style=flat-square&logo=bun&logoColor=white)](https://bun.sh)
 [![React & MUI](https://img.shields.io/badge/React_19_·_MUI_9-007fff?style=flat-square&logo=mui&logoColor=white)](https://mui.com)
 [![Vite](https://img.shields.io/badge/Vite-8-646cff?style=flat-square&logo=vite&logoColor=white)](https://vite.dev)

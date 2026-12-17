@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.1.1
+
+- The editor toolbar also stays on one row in windows 1200 to 1500 pixels wide.
+
 ## 1.1.0
 
 - New look: plain black and white with Inter, flat panels, and Liquid Glass UI for the tabs, the theme switch and the main buttons. The **Download PNG** button now shows its progress and a check once the file is saved.

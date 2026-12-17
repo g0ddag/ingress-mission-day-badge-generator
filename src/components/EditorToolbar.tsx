@@ -73,7 +73,7 @@ export function EditorToolbar() {
         sx={{
           display: "flex",
           alignItems: "center",
-          gap: 0.25,
+          gap: { xs: 0.25, lg: 0, xl: 0.25 },
           px: 0.75,
           py: 0.75,
           maxWidth: "100%",
@@ -84,7 +84,7 @@ export function EditorToolbar() {
           bgcolor: "var(--surface)",
           color: "text.secondary",
           scrollbarWidth: "none",
-          "& .MuiIconButton-root, & .MuiToggleButton-root": { p: 0, width: { xs: 33, lg: SIZE.pill }, height: SIZE.pill, minHeight: 0, [TOUCH]: { width: SIZE.touch, height: SIZE.touch } },
+          "& .MuiIconButton-root, & .MuiToggleButton-root": { p: 0, width: { xs: 33, lg: 31, xl: SIZE.pill }, height: SIZE.pill, minHeight: 0, [TOUCH]: { width: SIZE.touch, height: SIZE.touch } },
           "& .MuiSvgIcon-root": { fontSize: 19 },
           "& .MuiIconButton-root": { color: "inherit", borderRadius: 999, "&:hover": { bgcolor: "var(--container)", color: "text.primary" }, "&.Mui-disabled": { color: "inherit", opacity: 0.35 } },
           "& .MuiDivider-root": { borderColor: "var(--container)" },
@@ -115,7 +115,7 @@ export function EditorToolbar() {
         <Tool title={t("toolbar.zoomIn")} onClick={() => actions.zoom(1.15)} disabled={!ready}>
           <ZoomInRounded />
         </Tool>
-        <Divider orientation="vertical" flexItem sx={{ mx: { xs: 0, lg: 0.5 }, my: 0.75 }} />
+        <Divider orientation="vertical" flexItem sx={{ mx: { xs: 0, xl: 0.5 }, my: 0.75 }} />
         <Tool title={t("toolbar.rotateLeft", { key: combo(SHIFT, "[") })} onClick={() => actions.rotate(-90)} disabled={!ready}>
           <RotateLeftRounded />
         </Tool>
@@ -128,7 +128,7 @@ export function EditorToolbar() {
         <Tool title={t("toolbar.flipV")} onClick={() => actions.flip("v")} disabled={!ready}>
           <FlipRounded sx={{ transform: "rotate(90deg)", color: active?.transform.flipV ? "var(--accent)" : undefined }} />
         </Tool>
-        <Divider orientation="vertical" flexItem sx={{ mx: { xs: 0, lg: 0.5 }, my: 0.75 }} />
+        <Divider orientation="vertical" flexItem sx={{ mx: { xs: 0, xl: 0.5 }, my: 0.75 }} />
         <Tool title={t("toolbar.fill")} onClick={actions.fill} disabled={!ready}>
           <CropFreeRounded />
         </Tool>
@@ -138,14 +138,14 @@ export function EditorToolbar() {
         <Tool title={t("toolbar.center")} onClick={actions.center} disabled={!ready}>
           <FilterCenterFocusRounded />
         </Tool>
-        <Divider orientation="vertical" flexItem sx={{ mx: { xs: 0, lg: 0.5 }, my: 0.75 }} />
+        <Divider orientation="vertical" flexItem sx={{ mx: { xs: 0, xl: 0.5 }, my: 0.75 }} />
         <Tool title={t("toolbar.undo", { key: combo(MOD, "Z") })} onClick={actions.undo} disabled={!active?.canUndo}>
           <UndoRounded />
         </Tool>
         <Tool title={t("toolbar.redo", { key: IS_MAC ? combo(SHIFT, MOD, "Z") : combo(MOD, "Y") })} onClick={actions.redo} disabled={!active?.canRedo}>
           <RedoRounded />
         </Tool>
-        <Divider orientation="vertical" flexItem sx={{ mx: { xs: 0, lg: 0.5 }, my: 0.75 }} />
+        <Divider orientation="vertical" flexItem sx={{ mx: { xs: 0, xl: 0.5 }, my: 0.75 }} />
         <ViewToggle title={t("toolbar.ghost")} value={ghost} onChange={() => set({ ghost: !ghost })}>
           <VisibilityOutlined fontSize="small" />
         </ViewToggle>
