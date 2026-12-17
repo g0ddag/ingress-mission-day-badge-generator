@@ -1,6 +1,7 @@
 Third-party assets in this repository are not covered by the MIT license in LICENSE:
 
 - public/fonts/Orbitron-*.ttf: Orbitron, SIL Open Font License 1.1 (see public/fonts/OFL.txt).
+- src/components/liquid-glass: Liquid Glass UI, MIT, by its own authors (see the LICENSE file there).
 - public/templates/md-without-partner.png: the Ingress Mission Day badge template,
   provided by Niantic Spatial, Inc. Ingress and Ingress Mission Day are trademarks
   of Niantic Spatial, Inc.

@@ -66,6 +66,7 @@ export const en = {
   "toolbar.hint": "Drag to move · Scroll or pinch to zoom · {alt}+scroll or twist to rotate · Double-click to fill",
 
   // Inspector
+  "tab.label": "Settings",
   "tab.photo": "Photo",
   "tab.text": "Text",
   "tab.export": "Export",
@@ -113,6 +114,7 @@ export const en = {
   "toast.needPermission": "Confirm you have permission to use the images first.",
   "toast.exportFailed": "Export failed: {error}",
   "toast.addPhotoFirst": "Add a photo first.",
+  "toast.savedShort": "Saved",
   "toast.saved": "Badge saved: 512 × 512 PNG",
   "toast.savedMany": "{n} badges saved",
 

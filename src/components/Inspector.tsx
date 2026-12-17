@@ -13,11 +13,7 @@ import FormControlLabel from "@mui/material/FormControlLabel";
 import Paper from "@mui/material/Paper";
 import Stack from "@mui/material/Stack";
 import Switch from "@mui/material/Switch";
-import Tab from "@mui/material/Tab";
-import Tabs from "@mui/material/Tabs";
 import TextField from "@mui/material/TextField";
-import ToggleButton from "@mui/material/ToggleButton";
-import ToggleButtonGroup from "@mui/material/ToggleButtonGroup";
 import Typography from "@mui/material/Typography";
 import { keyframes } from "@mui/material/styles";
 import { useEffect, useMemo, useState, type ReactNode } from "react";
@@ -32,6 +28,7 @@ import { useT } from "../i18n";
 import { BadgeCanvas } from "./BadgeCanvas";
 import { Checks } from "./Checks";
 import { LabeledSlider } from "./LabeledSlider";
+import { GlassTabs } from "./liquid-glass/glass-tabs";
 
 export type InspectorTab = "photo" | "text" | "export";
 
@@ -39,7 +36,7 @@ function Group({ title, action, children }: { title: string; action?: ReactNode;
   return (
     <Box sx={{ px: { xs: 2, md: 2.5 }, py: 2 }}>
       <Stack direction="row" sx={{ alignItems: "center", justifyContent: "space-between", mb: 1.75, minHeight: 34 }}>
-        <Typography sx={{ fontSize: 17, fontWeight: 500 }}>{title}</Typography>
+        <Typography sx={{ fontSize: 18, letterSpacing: "-0.025em" }}>{title}</Typography>
         {action}
       </Stack>
       <Stack spacing={2}>{children}</Stack>
@@ -51,7 +48,7 @@ function ColorPicker({ label, value, colors, onChange }: { label: string; value:
   const t = useT();
   return (
     <Box>
-      <Typography variant="body2" color="text.secondary" sx={{ mb: 1 }}>
+      <Typography variant="body2" color="textSecondary" sx={{ mb: 1 }}>
         {label}
       </Typography>
       {/* Swatches keep their size; on narrow screens the hex value wraps to its own line instead of squeezing them. */}
@@ -126,16 +123,16 @@ function PhotoTab() {
     <>
       <Group title={t("photo.placement")}>
         {!item || item.status !== "ready" ? (
-          <Typography variant="body2" color="text.secondary">
+          <Typography variant="body2" color="textSecondary">
             {t("photo.empty")}
           </Typography>
         ) : (
           <>
-            <Paper sx={{ px: 2, py: 1.5, display: "flex", justifyContent: "space-between", alignItems: "center", gap: 2, borderRadius: "16px", bgcolor: "var(--surface)" }}>
+            <Paper sx={{ px: 2, py: 1.5, display: "flex", justifyContent: "space-between", alignItems: "center", gap: 2, borderRadius: "12px", bgcolor: "var(--surface)" }}>
               <Typography variant="body2" noWrap sx={{ fontWeight: 500 }}>
                 {item.name}
               </Typography>
-              <Typography color="text.secondary" sx={{ ...labelSx, flex: "none" }}>
+              <Typography color="textSecondary" sx={{ ...labelSx, flex: "none" }}>
                 {item.width}×{item.height}
                 {item.via && item.via !== "browser" ? ` · ${item.via.toUpperCase()}` : ""}
               </Typography>
@@ -252,22 +249,17 @@ function TextTab() {
         </Box>
         <FormControlLabel control={<Switch checked={text.uppercase} onChange={(e) => setText({ uppercase: e.target.checked })} />} label={t("text.allCaps")} />
         <Box>
-          <Typography variant="body2" color="text.secondary" sx={{ mb: 1 }}>
+          <Typography variant="body2" color="textSecondary" sx={{ mb: 1 }}>
             {t("text.weight")}
           </Typography>
-          <ToggleButtonGroup
-            exclusive
-            size="small"
-            value={text.weight}
-            onChange={(_, v) => v !== null && setText({ weight: v })}
+          <GlassTabs
+            size="sm"
+            className="tabs-fill"
             aria-label={t("text.weight")}
-          >
-            {weights.map((f) => (
-              <ToggleButton key={f.weight} value={f.weight} sx={{ fontWeight: f.weight >= 700 ? 700 : 500 }}>
-                {f.name}
-              </ToggleButton>
-            ))}
-          </ToggleButtonGroup>
+            value={String(text.weight)}
+            onValueChange={(v) => setText({ weight: Number(v) })}
+            options={weights.map((f) => ({ value: String(f.weight), label: f.name }))}
+          />
         </Box>
         <LabeledSlider label={t("text.size")} min={14} max={64} step={0.25} value={text.size} suffix="px" onChange={(v) => setText({ size: v })} onReset={() => setText({ size: TEXT_DEFAULTS.size })} />
         <LabeledSlider
@@ -310,7 +302,7 @@ function Preview() {
     <Group title={t("preview.title")}>
       <Stack direction="row" spacing={2} sx={{ alignItems: "flex-end" }}>
         <Stack spacing={1} sx={{ alignItems: "center" }}>
-          <Paper sx={{ borderRadius: "20px", overflow: "hidden", lineHeight: 0, border: "1px solid var(--border)" }}>
+          <Paper sx={{ borderRadius: "12px", overflow: "hidden", lineHeight: 0, border: "1px solid var(--border)" }}>
             <BadgeCanvas item={item} size={200} radius={0} label={t("preview.output")} />
           </Paper>
           <Typography sx={{ ...labelSx, fontSize: 11 }}>
@@ -318,13 +310,13 @@ function Preview() {
           </Typography>
         </Stack>
         <Stack spacing={1.5} sx={{ alignItems: "center" }}>
-          <Paper sx={{ borderRadius: "14px", overflow: "hidden", lineHeight: 0, border: "1px solid var(--border)" }}>
+          <Paper sx={{ borderRadius: "8px", overflow: "hidden", lineHeight: 0, border: "1px solid var(--border)" }}>
             <BadgeCanvas item={item} size={84} radius={0} label={t("preview.at", { n: 84 })} />
           </Paper>
           <Typography sx={{ ...labelSx, fontSize: 11 }}>
             84 px
           </Typography>
-          <Paper sx={{ borderRadius: "9px", overflow: "hidden", lineHeight: 0, border: "1px solid var(--border)" }}>
+          <Paper sx={{ borderRadius: "6px", overflow: "hidden", lineHeight: 0, border: "1px solid var(--border)" }}>
             <BadgeCanvas item={item} size={42} radius={0} label={t("preview.at", { n: 42 })} />
           </Paper>
           <Typography sx={{ ...labelSx, fontSize: 11 }}>
@@ -361,7 +353,7 @@ function ExportTab() {
   return (
     <>
       <Group title={t("export.title")}>
-        <Paper sx={{ px: 2.5, py: 2, borderRadius: "20px", bgcolor: "var(--surface)", display: "flex", alignItems: "baseline", gap: 1.25 }}>
+        <Paper sx={{ px: 2.5, py: 2, borderRadius: "12px", bgcolor: "var(--surface)", display: "flex", alignItems: "baseline", gap: 1.25 }}>
           <Typography variant="h2" sx={{ fontSize: 56, lineHeight: 1 }}>
             512
           </Typography>
@@ -371,7 +363,7 @@ function ExportTab() {
           sx={{
             px: 1.25,
             py: 0.75,
-            borderRadius: "16px",
+            borderRadius: "12px",
             bgcolor: "var(--surface)",
             outline: nudge ? "2px solid var(--accent)" : "2px solid transparent",
             animation: nudge ? `${shake} .5s` : undefined,
@@ -395,7 +387,7 @@ function ExportTab() {
             {t("export.allZip", { n: ready.length })}
           </Button>
         )}
-        <Typography variant="body2" color="text.secondary">
+        <Typography variant="body2" color="textSecondary">
           {t("export.review")}
         </Typography>
         {ready.length > 1 && (
@@ -421,11 +413,19 @@ export function Inspector({ tab, onTab }: { tab: InspectorTab; onTab: (t: Inspec
   const t = useT();
   return (
     <Box sx={{ display: "flex", flexDirection: "column", height: "100%", minHeight: 0, overflow: "hidden" }}>
-      <Tabs value={tab} onChange={(_, v) => onTab(v)} variant="fullWidth" sx={{ flex: "none", px: { xs: 2, md: 2.5 }, py: { xs: 1.5, md: 2 }, bgcolor: "var(--strip)", borderBottom: "1px solid var(--border)" }}>
-        <Tab value="photo" label={t("tab.photo")} />
-        <Tab value="text" label={t("tab.text")} />
-        <Tab value="export" label={t("tab.export")} />
-      </Tabs>
+      <Box sx={{ flex: "none", px: { xs: 2, md: 2.5 }, pt: { xs: 2, md: 2.5 }, pb: 0.5 }}>
+        <GlassTabs
+          className="tabs-fill"
+          aria-label={t("tab.label")}
+          value={tab}
+          onValueChange={onTab}
+          options={[
+            { value: "photo", label: t("tab.photo") },
+            { value: "text", label: t("tab.text") },
+            { value: "export", label: t("tab.export") },
+          ]}
+        />
+      </Box>
       <Box sx={{ flex: 1, overflow: "auto" }} role="tabpanel">
         {tab === "photo" && <PhotoTab />}
         {tab === "text" && (

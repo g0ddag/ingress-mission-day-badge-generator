@@ -44,7 +44,7 @@ export function LabeledSlider(p: Props) {
       <Box sx={{ display: "flex", alignItems: "center", justifyContent: "space-between" }}>
         <Typography
           variant="body2"
-          color="text.secondary"
+          color="textSecondary"
           onDoubleClick={p.onReset}
           title={p.onReset ? t("slider.resetHint") : undefined}
           sx={{ userSelect: "none", cursor: p.onReset ? "pointer" : "default" }}
@@ -74,7 +74,7 @@ export function LabeledSlider(p: Props) {
             sx={{ width: 50, fontSize: 13, fontWeight: 500, fontVariantNumeric: "tabular-nums" }}
           />
           {p.suffix && (
-            <Typography variant="caption" color="text.secondary">
+            <Typography variant="caption" color="textSecondary">
               {p.suffix}
             </Typography>
           )}

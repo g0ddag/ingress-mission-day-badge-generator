@@ -1,7 +1,7 @@
 import type { Lang } from "./i18n";
 
 /**
- * Noto Sans from Google Fonts. Latin (Noto Sans) is linked in index.html; the CJK family for the current
+ * Fonts from Google Fonts. Latin (Inter) is linked in index.html; the CJK family for the current
  * language is added here, and again when the language changes. Google splits CJK fonts by unicode-range,
  * so a page only downloads the slices it shows. One variable font covers weights 400–700.
  * zh-Hant follows Hong Kong: Noto Sans HK. The CSP allows fonts.googleapis.com (CSS) and fonts.gstatic.com (files).

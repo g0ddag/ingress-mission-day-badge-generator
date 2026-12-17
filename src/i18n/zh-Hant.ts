@@ -65,6 +65,7 @@ export const zhHant: Dict = {
   "toolbar.snap": "貼齊中心和邊緣（按住 {alt} 可暫時關閉）",
   "toolbar.hint": "拖移以移動 · 捲動或雙指開合以縮放 · {alt}+捲動或雙指旋轉 · 按兩下以填滿",
 
+  "tab.label": "設定",
   "tab.photo": "相片",
   "tab.text": "文字",
   "tab.export": "輸出",
@@ -111,6 +112,7 @@ export const zhHant: Dict = {
   "toast.needPermission": "請先確認你有權使用這些圖片。",
   "toast.exportFailed": "輸出失敗：{error}",
   "toast.addPhotoFirst": "請先新增相片。",
+  "toast.savedShort": "已儲存",
   "toast.saved": "徽章已儲存：512 × 512 PNG",
   "toast.savedMany": "已儲存 {n} 個徽章",
 

@@ -2,7 +2,6 @@ import DownloadRounded from "@mui/icons-material/DownloadRounded";
 import UploadFileRounded from "@mui/icons-material/UploadFileRounded";
 import Backdrop from "@mui/material/Backdrop";
 import Box from "@mui/material/Box";
-import Button from "@mui/material/Button";
 import CircularProgress from "@mui/material/CircularProgress";
 import IconButton from "@mui/material/IconButton";
 import Link from "@mui/material/Link";
@@ -25,6 +24,8 @@ import { exportActive } from "./lib/exporting";
 import { addFiles, loadSample, moveActive, removeItems, selectActive, selectAll, selectTemplate, useStore } from "./lib/store";
 import { labelSx } from "./components/Rule";
 import { LanguageSwitch } from "./components/LanguageSwitch";
+import { GlassActionButton } from "./components/liquid-glass/glass-action-button";
+import { GlassButton } from "./components/liquid-glass/glass-button";
 import { SIZE } from "./theme";
 import { useT } from "./i18n";
 
@@ -56,7 +57,7 @@ export default function App() {
   const browse = () => fileInput.current?.click();
   const download = () => {
     if (!useStore.getState().rights) setTab("export");
-    void exportActive();
+    return exportActive();
   };
 
   // Template, fonts and metadata.
@@ -137,7 +138,7 @@ export default function App() {
       if (mod && k.toLowerCase() === "z") e.shiftKey ? actions.redo() : actions.undo();
       else if (mod && k.toLowerCase() === "y") actions.redo();
       else if (mod && k.toLowerCase() === "o") browse();
-      else if (mod && k.toLowerCase() === "s") download();
+      else if (mod && k.toLowerCase() === "s") void download();
       else if (mod && k.toLowerCase() === "a") selectAll(true);
       else if (mod) handled = false;
       else if (k === "Delete" || k === "Backspace") removeItems([...useStore.getState().selected]);
@@ -163,18 +164,22 @@ export default function App() {
     return () => window.removeEventListener("keydown", key);
   }, []);
 
-  const panel = { bgcolor: "background.paper", borderRadius: { xs: "24px", md: "32px" }, overflow: "hidden", minHeight: 0, border: "1px solid var(--border)", boxShadow: "0 1px 2px rgba(16,24,40,.04)" } as const;
+  const panel = { bgcolor: "background.paper", borderRadius: "20px", overflow: "hidden", minHeight: 0 } as const;
+  // The button shows a check only for a file that was saved, so anything else has to count as a failure.
+  const save = async () => {
+    if (!(await download())) throw new Error("not saved");
+  };
 
   return (
-    <Box sx={{ display: "flex", flexDirection: "column", height: { md: "100dvh" }, minHeight: "100dvh", p: { xs: 1.5, md: 2.5 }, gap: { xs: 1.5, md: 2 } }}>
+    <Box sx={{ display: "flex", flexDirection: "column", height: { md: "100dvh" }, minHeight: "100dvh", p: { xs: 1.5, md: 2 }, gap: { xs: 1.5, md: 2 } }}>
       <Box component="header" sx={{ flex: "none", display: "flex", flexWrap: { xs: "wrap", sm: "nowrap" }, alignItems: "center", columnGap: { xs: 1, sm: 2 }, rowGap: 1.5, px: { xs: 0.5, md: 1 } }}>
-        <Box component="img" src={`${BASE}brand/logo-256.webp`} alt="" sx={(t) => ({ width: { xs: 44, md: 52 }, height: { xs: 44, md: 52 }, flex: "none", ...t.applyStyles("dark", { display: "none" }) })} />
-        <Box component="img" src={`${BASE}brand/logo-256-dark.webp`} alt="" sx={(t) => ({ display: "none", width: { xs: 44, md: 52 }, height: { xs: 44, md: 52 }, flex: "none", ...t.applyStyles("dark", { display: "block" }) })} />
-        <Box sx={{ minWidth: 0, flex: 1, flexBasis: { xs: "calc(100% - 56px)", sm: "auto" } }}>
-          <Typography component="h1" variant="h4" sx={{ fontSize: { xs: 24, sm: 26, md: 28, lg: 32 }, lineHeight: 1.25, textWrap: "balance" }}>
+        <Box component="img" src={`${BASE}brand/logo-256.webp`} alt="" sx={(t) => ({ width: 36, height: 36, flex: "none", ...t.applyStyles("dark", { display: "none" }) })} />
+        <Box component="img" src={`${BASE}brand/logo-256-dark.webp`} alt="" sx={(t) => ({ display: "none", width: 36, height: 36, flex: "none", ...t.applyStyles("dark", { display: "block" }) })} />
+        <Box sx={{ minWidth: 0, flex: 1, flexBasis: { xs: "calc(100% - 48px)", sm: "auto" } }}>
+          <Typography component="h1" variant="h4" sx={{ fontSize: { xs: 18, md: 20 }, lineHeight: 1.25, letterSpacing: "-0.03em", textWrap: "balance" }}>
             Ingress Mission Day Badge Generator
           </Typography>
-          <Typography variant="body2" color="text.secondary" noWrap sx={{ display: { xs: "none", lg: "block" }, mt: 0.5, lineHeight: 1.4 }}>
+          <Typography variant="body2" color="textSecondary" noWrap sx={{ display: { xs: "none", lg: "block" }, lineHeight: 1.4 }}>
             {t("app.subtitle")}
           </Typography>
         </Box>
@@ -183,22 +188,22 @@ export default function App() {
         <LanguageSwitch />
         <ThemeModeSwitch />
         {large ? (
-          <Button variant="outlined" onClick={browse} startIcon={<UploadFileRounded />}>
+          <GlassButton material="tinted" className="bg-neutral-200 text-neutral-900 dark:bg-neutral-800 dark:text-white" onClick={browse} icon={<UploadFileRounded />} iconPosition="start">
             {t("app.addImages")}
-          </Button>
+          </GlassButton>
         ) : (
           <Tooltip title={t("app.addImages")}>
-            <IconButton onClick={browse} aria-label={t("app.addImages")} sx={{ width: SIZE.control, height: SIZE.control, bgcolor: "background.paper", border: "1px solid var(--border)", borderRadius: 999 }}>
+            <IconButton onClick={browse} aria-label={t("app.addImages")} sx={{ width: SIZE.control, height: SIZE.control, bgcolor: "var(--surface)", borderRadius: 999 }}>
               <UploadFileRounded fontSize="small" />
             </IconButton>
           </Tooltip>
         )}
         {large ? (
-          <Button variant="contained" onClick={download} disabled={busy || !activeReady} startIcon={<DownloadRounded />}>
+          <GlassActionButton material="tinted" className="bg-neutral-900 text-white dark:bg-white dark:text-neutral-900" onAction={save} disabled={!activeReady} icon={<DownloadRounded />} pendingLabel={t("export.rendering")} successLabel={t("toast.savedShort")} resetAfter={1800}>
             {t("app.downloadPng")}
-          </Button>
+          </GlassActionButton>
         ) : (
-          <IconButton onClick={download} disabled={busy || !activeReady} aria-label={t("app.downloadPng")} sx={{ width: SIZE.control, height: SIZE.control, bgcolor: "primary.main", color: "primary.contrastText", borderRadius: 999, "&:hover": { bgcolor: "primary.dark", color: "primary.contrastText" } }}>
+          <IconButton onClick={() => void download()} disabled={busy || !activeReady} aria-label={t("app.downloadPng")} sx={{ width: SIZE.control, height: SIZE.control, bgcolor: "primary.main", color: "primary.contrastText", borderRadius: 999, "&:hover": { bgcolor: "primary.dark", color: "primary.contrastText" } }}>
             <DownloadRounded fontSize="small" />
           </IconButton>
         )}
@@ -224,7 +229,7 @@ export default function App() {
             display: "grid",
             gap: { xs: 1.5, md: 2 },
             // Phone: one column. Medium (900–1199px): image strip above the editor, settings on the right. Large: three columns.
-            gridTemplateColumns: { xs: "1fr", md: "minmax(0,1fr) 340px", lg: "300px minmax(0,1fr) 380px" },
+            gridTemplateColumns: { xs: "1fr", md: "minmax(0,1fr) 340px", lg: "280px minmax(0,1fr) 360px" },
             gridTemplateRows: { md: "auto minmax(0,1fr)", lg: "minmax(0,1fr)" },
             gridTemplateAreas: { xs: '"list" "stage" "inspector"', md: '"list inspector" "stage inspector"', lg: '"list stage inspector"' },
           }}
@@ -247,10 +252,10 @@ export default function App() {
           {t("app.trademark")}
         </Typography>
         <Stack direction="row" spacing={1.5} sx={{ alignItems: "center", flex: "none" }}>
-          <Link href={`https://github.com/ngaicde/ingress-mission-day-badge-generator/releases/tag/v${__APP_VERSION__}`} target="_blank" rel="noopener" color="text.secondary" underline="hover" sx={{ ...labelSx, fontSize: 12, fontFamily: "ui-monospace, SFMono-Regular, Menlo, monospace" }}>
+          <Link href={`https://github.com/ngaicde/ingress-mission-day-badge-generator/releases/tag/v${__APP_VERSION__}`} target="_blank" rel="noopener" color="textSecondary" underline="hover" sx={{ ...labelSx, fontSize: 12, fontFamily: "ui-monospace, SFMono-Regular, Menlo, monospace" }}>
             v{__APP_VERSION__}
           </Link>
-          <Link href="https://github.com/ngaicde/ingress-mission-day-badge-generator" target="_blank" rel="noopener" color="text.secondary" underline="hover" sx={{ ...labelSx, fontSize: 12, flex: "none" }}>
+          <Link href="https://github.com/ngaicde/ingress-mission-day-badge-generator" target="_blank" rel="noopener" color="textSecondary" underline="hover" sx={{ ...labelSx, fontSize: 12, flex: "none" }}>
             {t("app.source")}
           </Link>
         </Stack>
@@ -268,13 +273,13 @@ export default function App() {
         }}
       />
 
-      <Backdrop open={dragging} sx={{ zIndex: (t) => t.zIndex.modal, pointerEvents: "none", backdropFilter: "blur(8px)", bgcolor: "rgba(18,18,18,.45)" }}>
-        <Box sx={{ px: 8, py: 6, textAlign: "center", bgcolor: "background.paper", borderRadius: "32px", border: "1px solid var(--border)", boxShadow: "0 24px 64px rgba(0,0,0,.25)" }}>
+      <Backdrop open={dragging} sx={{ zIndex: (t) => t.zIndex.modal, pointerEvents: "none", bgcolor: "rgba(0,0,0,.6)" }}>
+        <Box sx={{ px: 8, py: 6, textAlign: "center", bgcolor: "background.paper", borderRadius: "20px" }}>
           <UploadFileRounded sx={{ fontSize: 40, color: "var(--accent)" }} />
           <Typography variant="h3" sx={{ mt: 1, fontSize: 40 }}>
             {t("app.dropToAdd")}
           </Typography>
-          <Typography variant="body2" color="text.secondary" sx={{ mt: 1 }}>
+          <Typography variant="body2" color="textSecondary" sx={{ mt: 1 }}>
             {t("app.dropFormats")}
           </Typography>
         </Box>

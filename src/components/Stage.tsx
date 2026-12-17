@@ -12,7 +12,7 @@ import { commit, loadSample, selectActive, selectTemplate, setTransform, useStor
 import type { Point, Transform } from "../lib/types";
 import { labelSx } from "./Rule";
 import { combo, IS_MAC, MOD } from "../lib/keys";
-import { COLORS } from "../theme";
+import { GUIDE_RGB } from "../theme";
 import { useT } from "../i18n";
 
 /** Template units of pasteboard around the badge, so parts of the photo outside it stay visible and grabbable. */
@@ -68,7 +68,7 @@ export function Stage({ onEmptyClick }: { onEmptyClick: () => void }) {
       const S = scene.size;
       const unit = 1 / k;
       const ink = dark ? "228,230,235" : "26,29,32"; // text color, used for guides
-      const acc = dark ? COLORS.dark.brandRgb : COLORS.light.brandRgb; // brand indigo
+      const acc = GUIDE_RGB;
 
       if (picture && t && ghost) {
         ctx.save();
@@ -313,7 +313,8 @@ export function Stage({ onEmptyClick }: { onEmptyClick: () => void }) {
               overflow: "hidden",
               textAlign: "center",
               cursor: "pointer",
-              border: `2px dashed ${(t.vars ?? t).palette.text.disabled}`,
+              borderRadius: "12px",
+              border: `1.5px dashed ${(t.vars ?? t).palette.text.disabled}`,
               // Solid colors only: the empty photo area under this overlay is black.
               bgcolor: "var(--surface)",
               transition: "border-color .2s",
@@ -329,7 +330,7 @@ export function Stage({ onEmptyClick }: { onEmptyClick: () => void }) {
             <Typography variant="h3" sx={{ fontSize: "clamp(22px, 8cqw, 44px)", lineHeight: 1.15 }}>
               {t("stage.dropPhoto")}
             </Typography>
-            <Typography className="opt-mid" variant="body2" color="text.secondary">
+            <Typography className="opt-mid" variant="body2" color="textSecondary">
               {t("stage.orPaste", { key: combo(MOD, "V") })}
             </Typography>
             {/* Equal-width pair: 1fr columns in a shrink-to-fit grid take the wider button's width. */}

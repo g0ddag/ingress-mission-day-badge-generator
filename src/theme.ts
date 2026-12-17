@@ -1,9 +1,9 @@
 import { createTheme } from "@mui/material/styles";
 
 /**
- * Soft journal-app style: elevated panels with big rounded corners and pill buttons and chips, set in Noto Sans
- * from Google Fonts (src/fonts.ts): Noto Sans for Latin, Noto Sans JP / HK / SC for Japanese and Chinese, so all
- * four languages share one design. Orbitron is reserved for the badge.
+ * Plain black and white, as on ngaic.de: flat panels, one hairline, type in Inter with tight spacing, and color left
+ * to the photo. Controls that choose or act are Liquid Glass UI (src/components/liquid-glass); MUI draws the rest.
+ * Inter is for Latin, Noto Sans JP / HK / SC for Japanese and Chinese (src/fonts.ts). Orbitron is reserved for the badge.
  *
  * --cjk is ordered per language (Japanese text in Chinese glyph forms, or the reverse, looks wrong) and comes
  * before the system Latin fonts, because Safari's -apple-system would otherwise draw CJK in its own font. Each list
@@ -16,39 +16,37 @@ const CJK = {
   "zh-Hans": '"Noto Sans SC", "PingFang SC", "Microsoft YaHei UI", "Microsoft YaHei", "Noto Sans CJK SC"',
 } as const;
 const CJK_EN = `${CJK.ja}, ${CJK["zh-Hant"]}, ${CJK["zh-Hans"]}`; // English pages show no CJK except the language menu, which sets its own lang.
-export const SANS = '"Noto Sans", var(--cjk), -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Ubuntu, Cantarell, "Helvetica Neue", Arial, sans-serif';
+export const SANS = '"Inter", var(--cjk), -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Ubuntu, Cantarell, "Helvetica Neue", Arial, sans-serif';
 const forLang = (l: string) => `html:lang(${l}), body [lang]:lang(${l})`;
 
 /**
  * One size scale for controls, so rows line up and nothing jumps between states:
- * header controls and medium buttons 44, pills / toolbar buttons / swatches 36 (40 on touch screens).
+ * header controls and medium buttons 40, pills / toolbar buttons / swatches 36 (40 on touch screens).
  */
-export const SIZE = { control: 44, pill: 36, touch: 40 } as const;
+export const SIZE = { control: 40, pill: 36, touch: 40 } as const;
 export const TOUCH = "@media (pointer: coarse)";
 
 /**
- * Palette, following Google's Material 3 tonal approach:
- *   - one strong color only for the main action (filled buttons, slider, switches);
- *   - selected tabs, toggles and chips use a soft tonal "container" with dark-on-light (or light-on-dark) text.
- * Light uses Google green (GM3 green 40 / 90), dark uses Google's dark-theme blue (GM3 blue 80 / 30).
- * Surfaces: light #EDEFF1 page, white panels, #F7F7F9 header strip; dark #131314 page, #1E1F20 panels.
+ * Palette. The main action is ink on paper, and what is selected is a step of grey. Blue is only for the guides over
+ * the photo, where black or white would be lost.
  */
 export const COLORS = {
   light: {
-    base: "#EDEFF1", elevated: "#FFFFFF", strip: "#F7F7F9", surface: "#F1F3F4", text: "#1F1F1F", text2: "#5F6368", border: "#E1E3E6", outline: "#747775",
-    brand: "#146C2E", brandHover: "#0F5223", onBrand: "#FFFFFF", brandRgb: "20,108,46",
-    container: "#C4EED0", onContainer: "#0F5223",
-    success: "#188038", warning: "#B06000", error: "#D93025", disabled: "#ADB1B5",
+    base: "#FFFFFF", elevated: "#FAFAFA", strip: "transparent", surface: "#F0F0F1", text: "#000000", text2: "#6E6E73", border: "#EBEBED", outline: "#C7C7CC",
+    brand: "#000000", brandHover: "#333336", onBrand: "#FFFFFF", brandRgb: "0,0,0",
+    container: "#E5E5E8", onContainer: "#000000",
+    success: "#1C7C3A", warning: "#9A5B00", error: "#CF2318", disabled: "#AEAEB2",
   },
   dark: {
-    base: "#131314", elevated: "#1E1F20", strip: "#1A1B1C", surface: "#282A2C", text: "#E3E3E3", text2: "#9AA0A6", border: "#333537", outline: "#8E918F",
-    brand: "#A8C7FA", brandHover: "#D3E3FD", onBrand: "#062E6F", brandRgb: "168,199,250",
-    container: "#004A77", onContainer: "#C2E7FF",
-    success: "#81C995", warning: "#FDD663", error: "#F28B82", disabled: "#5F6368",
+    base: "#0A0A0A", elevated: "#141414", strip: "transparent", surface: "#202022", text: "#FFFFFF", text2: "#A1A1A8", border: "#262628", outline: "#48484C",
+    brand: "#FFFFFF", brandHover: "#D8D8DC", onBrand: "#000000", brandRgb: "255,255,255",
+    container: "#343437", onContainer: "#FFFFFF",
+    success: "#3DDC66", warning: "#FFB340", error: "#FF6A60", disabled: "#5C5C61",
   },
 } as const;
+export const GUIDE_RGB = "10,132,255";
 
-const HEADING = { fontWeight: 600 };
+const HEADING = { fontWeight: 400, letterSpacing: "-0.03em" };
 
 export const theme = createTheme({
   cssVariables: { colorSchemeSelector: "class" },
@@ -82,19 +80,21 @@ export const theme = createTheme({
       },
     },
   },
-  shape: { borderRadius: 16 },
+  shape: { borderRadius: 12 },
   typography: {
     fontFamily: SANS,
     fontSize: 14,
-    h1: { ...HEADING, letterSpacing: "-0.01em" },
-    h2: { ...HEADING, letterSpacing: "-0.01em" },
-    h3: { ...HEADING, letterSpacing: "-0.01em" },
-    h4: { ...HEADING, letterSpacing: "-0.005em" },
+    h1: { ...HEADING },
+    h2: { ...HEADING },
+    h3: { ...HEADING },
+    h4: { ...HEADING },
     h5: { ...HEADING },
     h6: { ...HEADING, fontSize: 22 },
     subtitle1: { fontWeight: 500 },
     subtitle2: { fontWeight: 600 },
-    button: { textTransform: "none", fontWeight: 500, fontSize: 14 },
+    body1: { letterSpacing: "-0.011em" },
+    body2: { letterSpacing: "-0.011em" },
+    button: { textTransform: "none", fontWeight: 500, fontSize: 14, letterSpacing: "-0.011em" },
     overline: { textTransform: "none", fontWeight: 500, fontSize: 13, letterSpacing: 0, lineHeight: 1.5 },
   },
   components: {
@@ -119,13 +119,12 @@ export const theme = createTheme({
       styleOverrides: {
         root: { borderRadius: 999, paddingInline: 22, minHeight: SIZE.control, transition: "background-color .15s, border-color .15s, transform .1s", "&:active": { transform: "scale(.98)" } },
         contained: ({ theme: t }) => ({ "&:hover": { backgroundColor: (t.vars ?? t).palette.primary.dark } }),
-        // Secondary actions: outline only, no fill, so they read as the same size as a filled button on any
-        // background. M3 "outline" color keeps the edge at 3:1+ against panels and the grey drop area.
+        // Secondary actions: a quiet fill. The dashed "add" tile brings its own edge.
         outlined: ({ theme: t }) => ({
-          border: "1.5px solid var(--outline)",
+          border: "1px solid transparent",
           color: (t.vars ?? t).palette.text.primary,
-          backgroundColor: "transparent",
-          "&:hover": { borderColor: (t.vars ?? t).palette.text.secondary, backgroundColor: "var(--hover)" },
+          backgroundColor: "var(--surface)",
+          "&:hover": { borderColor: "transparent", backgroundColor: "var(--container)" },
         }),
         text: ({ theme: t }) => ({ color: (t.vars ?? t).palette.text.primary }),
         sizeLarge: { minHeight: 52, fontSize: 15 },
@@ -135,12 +134,6 @@ export const theme = createTheme({
     MuiIconButton: {
       styleOverrides: {
         root: ({ theme: t }) => ({ borderRadius: 14, color: (t.vars ?? t).palette.text.secondary, "&:hover": { color: (t.vars ?? t).palette.text.primary } }),
-      },
-    },
-    MuiToggleButtonGroup: {
-      styleOverrides: {
-        root: { gap: 8, flexWrap: "wrap" },
-        grouped: { borderRadius: "999px !important", margin: "0 !important" },
       },
     },
     MuiToggleButton: {
@@ -176,33 +169,9 @@ export const theme = createTheme({
         }),
       },
     },
-    MuiTabs: {
-      styleOverrides: {
-        root: { minHeight: 44 },
-        indicator: { display: "none" },
-        list: { gap: 8 },
-      },
-    },
-    MuiTab: {
-      styleOverrides: {
-        root: ({ theme: t }) => ({
-          textTransform: "none",
-          fontWeight: 500,
-          fontSize: 14,
-          minHeight: 44,
-          minWidth: 0,
-          paddingInline: 12,
-          whiteSpace: "nowrap",
-          borderRadius: 999,
-          backgroundColor: "var(--surface)",
-          color: (t.vars ?? t).palette.text.secondary,
-          "&.Mui-selected": { backgroundColor: "var(--container)", color: "var(--on-container)", fontWeight: 600 },
-        }),
-      },
-    },
     MuiAlert: {
       styleOverrides: {
-        root: { borderRadius: 16, alignItems: "center", fontSize: 13, fontWeight: 500 },
+        root: { borderRadius: 12, alignItems: "center", fontSize: 13, fontWeight: 500 },
         outlined: { border: "none", backgroundColor: "var(--surface)" },
       },
     },
@@ -210,22 +179,22 @@ export const theme = createTheme({
       defaultProps: { size: "small" },
       styleOverrides: {
         root: ({ theme: t }) => ({ color: (t.vars ?? t).palette.primary.main, height: 4 }),
-        rail: { backgroundColor: "var(--surface)", opacity: 1, height: 6 },
-        track: { height: 6, border: "none" },
+        rail: { backgroundColor: "var(--container)", opacity: 1, height: 4 },
+        track: { height: 4, border: "none" },
         thumb: ({ theme: t }) => ({
-          width: 18,
-          height: 18,
+          width: 20,
+          height: 20,
           backgroundColor: "#ffffff",
-          border: `3px solid ${(t.vars ?? t).palette.primary.main}`,
-          boxShadow: "0 1px 4px rgba(0,0,0,.2)",
-          "&:hover, &.Mui-focusVisible": { boxShadow: "0 0 0 8px rgba(var(--accent-rgb),.16)" },
+          boxShadow: "0 0 0 .5px rgba(0,0,0,.12), 0 2px 6px rgba(0,0,0,.22)",
+          "&:hover": { boxShadow: "0 0 0 .5px rgba(0,0,0,.12), 0 2px 8px rgba(0,0,0,.3)" },
+          "&.Mui-focusVisible": { boxShadow: `0 0 0 2px ${(t.vars ?? t).palette.background.paper}, 0 0 0 4px ${(t.vars ?? t).palette.primary.main}` },
         }),
       },
     },
     MuiOutlinedInput: {
       styleOverrides: {
         root: ({ theme: t }) => ({
-          borderRadius: 16,
+          borderRadius: 12,
           backgroundColor: "var(--surface)",
           "& .MuiOutlinedInput-notchedOutline": { borderColor: "transparent" },
           "&:hover .MuiOutlinedInput-notchedOutline": { borderColor: "var(--border)" },
@@ -246,10 +215,10 @@ export const theme = createTheme({
       },
     },
     MuiChip: { styleOverrides: { root: { borderRadius: 999, fontWeight: 500 } } },
-    MuiListItemButton: { styleOverrides: { root: { borderRadius: 20 } } },
+    MuiListItemButton: { styleOverrides: { root: { borderRadius: 14 } } },
     MuiDivider: { styleOverrides: { root: ({ theme: t }) => ({ borderColor: (t.vars ?? t).palette.divider }) } },
     MuiAccordion: {
-      styleOverrides: { root: { borderRadius: "16px !important", border: "none", backgroundColor: "var(--surface)", boxShadow: "none", "&:before": { display: "none" } } },
+      styleOverrides: { root: { borderRadius: "12px !important", border: "none", backgroundColor: "var(--surface)", boxShadow: "none", "&:before": { display: "none" } } },
     },
   },
 });

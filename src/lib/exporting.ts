@@ -16,22 +16,29 @@ function allowed(): boolean {
   return false;
 }
 
-async function run(task: () => Promise<void>) {
+/** Returns whether the task went through; a failure is told in a toast. */
+async function run(task: () => Promise<void>): Promise<boolean> {
   set({ busy: true });
   try {
     await task();
+    return true;
   } catch (e) {
     toast(t("toast.exportFailed", { error: e instanceof Error ? e.message : String(e) }), "error");
+    return false;
   } finally {
     set({ busy: false });
   }
 }
 
-export async function exportActive() {
+/** Returns whether a file was saved. */
+export async function exportActive(): Promise<boolean> {
   const item = selectActive(get());
-  if (!item || item.status !== "ready") return void toast(t("toast.addPhotoFirst"), "info");
-  if (!allowed() || get().busy) return;
-  await run(async () => {
+  if (!item || item.status !== "ready") {
+    toast(t("toast.addPhotoFirst"), "info");
+    return false;
+  }
+  if (!allowed() || get().busy) return false;
+  return run(async () => {
     download(await renderItem(item), fileNameFor(get(), item));
     toast(t("toast.saved"), "success");
   });

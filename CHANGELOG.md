@@ -1,5 +1,10 @@
 # Changelog
 
+## Unreleased
+
+- New look: plain black and white with Inter, flat panels, and Liquid Glass UI for the tabs, the theme switch and the main buttons. The **Download PNG** button now shows its progress and a check once the file is saved.
+- Secondary text is grey again, and the editor toolbar stays on one row on tablets.
+
 ## 1.0.0
 
 First stable release of **Ingress Mission Day Badge Generator** (`md.ingress.observer`):

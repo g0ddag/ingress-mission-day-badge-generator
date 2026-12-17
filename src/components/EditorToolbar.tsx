@@ -45,7 +45,7 @@ function ViewToggle({ title, value, onChange, children }: { title: string; value
       <ToggleButton value="on" size="small" selected={value} onChange={onChange} aria-label={title} sx={{
           border: "0 !important",
           p: 1,
-          borderRadius: "14px",
+          borderRadius: 999,
           color: "inherit",
           opacity: value ? 1 : 0.55,
           "&.Mui-selected, &.Mui-selected:hover": { bgcolor: "var(--container)", color: "var(--on-container)", borderColor: "transparent !important" },
@@ -80,16 +80,14 @@ export function EditorToolbar() {
           // Wraps to a second row when the editor column is narrow; never scrolls (centered scrolling hides the first buttons).
           flexWrap: "wrap",
           justifyContent: "center",
-          borderRadius: "22px",
-          bgcolor: "background.paper",
+          borderRadius: "24px",
+          bgcolor: "var(--surface)",
           color: "text.secondary",
-          border: "1px solid var(--border)",
-          boxShadow: "0 8px 24px rgba(16,24,40,.08)",
           scrollbarWidth: "none",
-          "& .MuiIconButton-root, & .MuiToggleButton-root": { p: 0, width: SIZE.pill, height: SIZE.pill, minHeight: 0, [TOUCH]: { width: SIZE.touch, height: SIZE.touch } },
+          "& .MuiIconButton-root, & .MuiToggleButton-root": { p: 0, width: { xs: 33, lg: SIZE.pill }, height: SIZE.pill, minHeight: 0, [TOUCH]: { width: SIZE.touch, height: SIZE.touch } },
           "& .MuiSvgIcon-root": { fontSize: 19 },
-          "& .MuiIconButton-root": { color: "inherit", "&:hover": { bgcolor: "var(--surface)", color: "text.primary" }, "&.Mui-disabled": { color: "inherit", opacity: 0.35 } },
-          "& .MuiDivider-root": { borderColor: "var(--border)" },
+          "& .MuiIconButton-root": { color: "inherit", borderRadius: 999, "&:hover": { bgcolor: "var(--container)", color: "text.primary" }, "&.Mui-disabled": { color: "inherit", opacity: 0.35 } },
+          "& .MuiDivider-root": { borderColor: "var(--container)" },
           // Phones: an 8-column grid without the group dividers, so the 15 controls always sit in two rows
           // (8 + 7) and shrink a little on narrow screens instead of wrapping into a third.
           "@media (max-width: 599.95px)": {
@@ -117,7 +115,7 @@ export function EditorToolbar() {
         <Tool title={t("toolbar.zoomIn")} onClick={() => actions.zoom(1.15)} disabled={!ready}>
           <ZoomInRounded />
         </Tool>
-        <Divider orientation="vertical" flexItem sx={{ mx: 0.5, my: 0.75 }} />
+        <Divider orientation="vertical" flexItem sx={{ mx: { xs: 0, lg: 0.5 }, my: 0.75 }} />
         <Tool title={t("toolbar.rotateLeft", { key: combo(SHIFT, "[") })} onClick={() => actions.rotate(-90)} disabled={!ready}>
           <RotateLeftRounded />
         </Tool>
@@ -130,7 +128,7 @@ export function EditorToolbar() {
         <Tool title={t("toolbar.flipV")} onClick={() => actions.flip("v")} disabled={!ready}>
           <FlipRounded sx={{ transform: "rotate(90deg)", color: active?.transform.flipV ? "var(--accent)" : undefined }} />
         </Tool>
-        <Divider orientation="vertical" flexItem sx={{ mx: 0.5, my: 0.75 }} />
+        <Divider orientation="vertical" flexItem sx={{ mx: { xs: 0, lg: 0.5 }, my: 0.75 }} />
         <Tool title={t("toolbar.fill")} onClick={actions.fill} disabled={!ready}>
           <CropFreeRounded />
         </Tool>
@@ -140,14 +138,14 @@ export function EditorToolbar() {
         <Tool title={t("toolbar.center")} onClick={actions.center} disabled={!ready}>
           <FilterCenterFocusRounded />
         </Tool>
-        <Divider orientation="vertical" flexItem sx={{ mx: 0.5, my: 0.75 }} />
+        <Divider orientation="vertical" flexItem sx={{ mx: { xs: 0, lg: 0.5 }, my: 0.75 }} />
         <Tool title={t("toolbar.undo", { key: combo(MOD, "Z") })} onClick={actions.undo} disabled={!active?.canUndo}>
           <UndoRounded />
         </Tool>
         <Tool title={t("toolbar.redo", { key: IS_MAC ? combo(SHIFT, MOD, "Z") : combo(MOD, "Y") })} onClick={actions.redo} disabled={!active?.canRedo}>
           <RedoRounded />
         </Tool>
-        <Divider orientation="vertical" flexItem sx={{ mx: 0.5, my: 0.75 }} />
+        <Divider orientation="vertical" flexItem sx={{ mx: { xs: 0, lg: 0.5 }, my: 0.75 }} />
         <ViewToggle title={t("toolbar.ghost")} value={ghost} onChange={() => set({ ghost: !ghost })}>
           <VisibilityOutlined fontSize="small" />
         </ViewToggle>

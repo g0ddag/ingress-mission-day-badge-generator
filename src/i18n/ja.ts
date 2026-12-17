@@ -62,6 +62,7 @@ export const ja: Dict = {
   "toolbar.snap": "中央と端にスナップ ({alt} を押したままで一時解除)",
   "toolbar.hint": "ドラッグで移動 · スクロールまたはピンチで拡大／縮小 · {alt}+スクロールまたはひねりで回転 · ダブルクリックで埋める",
 
+  "tab.label": "設定",
   "tab.photo": "写真",
   "tab.text": "テキスト",
   "tab.export": "書き出し",
@@ -108,6 +109,7 @@ export const ja: Dict = {
   "toast.needPermission": "先に画像を使用する権利があることを確認してください。",
   "toast.exportFailed": "書き出しに失敗しました：{error}",
   "toast.addPhotoFirst": "先に写真を追加してください。",
+  "toast.savedShort": "保存しました",
   "toast.saved": "バッジを保存しました：512 × 512 PNG",
   "toast.savedMany": "{n} 件のバッジを保存しました",
 

@@ -1,6 +1,25 @@
+/* Tailwind is here for the classes of the Liquid Glass UI controls alone (src/components/liquid-glass, copied
+   verbatim from github.com/bilalgursen/liquid-glass, MIT): no reset, and nothing else is read. MUI draws the rest. */
+@layer theme, base;
+@import "tailwindcss/theme.css" layer(theme);
+@import "tailwindcss/utilities.css" source(none);
+@source "./components/liquid-glass";
+@source "./components/*.tsx";
+@source "./App.tsx";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@layer base {
+  :where(button[data-glass-host], [data-glass-host] button) { margin: 0; padding: 0; border: 0; background: none; color: inherit; font: inherit; letter-spacing: inherit; }
+  :where([data-glass-host]) :where(svg, canvas) { display: block; }
+}
+
 /* Only what MUI does not cover: full-height layout and the editor canvas. */
 html, body, #root { height: 100%; }
-.stage-canvas { display: block; touch-action: none; border-radius: 16px; }
+.stage-canvas { display: block; touch-action: none; border-radius: 12px; }
 .stage-canvas.grab { cursor: grab; }
 .stage-canvas.grabbing { cursor: grabbing; }
 .badge-canvas { display: block; }
+
+/* Tabs as wide as their panel, each with the same share */
+.tabs-fill { display: flex !important; width: 100%; }
+.tabs-fill > [role="radio"] { flex: 1; }

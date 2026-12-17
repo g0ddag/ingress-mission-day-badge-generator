@@ -100,8 +100,8 @@ export function ImageList({ onAdd, horizontal }: { onAdd: () => void; horizontal
 
   return (
     <Box sx={{ display: "flex", flexDirection: "column", height: "100%", minHeight: 0, overflow: "hidden" }}>
-      <Stack direction="row" spacing={1} sx={{ alignItems: "center", px: { xs: 2, md: 2.5 }, py: { xs: 1.5, md: 2 }, mb: 1.5, bgcolor: "var(--strip)", borderBottom: "1px solid var(--border)" }}>
-        <Typography variant="h5" sx={{ flex: 1, fontSize: { xs: 24, md: 28 } }}>
+      <Stack direction="row" spacing={1} sx={{ alignItems: "center", px: { xs: 2, md: 2.5 }, py: { xs: 1.5, md: 2 }, }}>
+        <Typography variant="h5" sx={{ flex: 1, fontSize: 18, letterSpacing: "-0.025em" }}>
           {multi ? t("images.selected", { n: selected.length }) : t("images.title")}
         </Typography>
         {items.length > 1 && (
@@ -167,7 +167,7 @@ export function ImageList({ onAdd, horizontal }: { onAdd: () => void; horizontal
             startIcon={horizontal ? undefined : <AddRounded />}
             onClick={onAdd}
             aria-label={t("app.addImages")}
-            sx={{ borderStyle: "dashed", color: "text.secondary", ...(horizontal ? { width: THUMB, height: THUMB, minWidth: 0, p: 0, borderRadius: "20px" } : { minHeight: 52, borderRadius: 999 }) }}
+            sx={{ border: "1.5px dashed var(--outline) !important", bgcolor: "transparent", color: "text.secondary", ...(horizontal ? { width: THUMB, height: THUMB, minWidth: 0, p: 0, borderRadius: "14px" } : { minHeight: 48, borderRadius: "14px" }) }}
           >
             {horizontal ? <AddRounded /> : t("app.addImages")}
           </Button>
@@ -218,7 +218,7 @@ function Row(p: {
         flex: "none",
         width: p.compact ? "auto" : "100%",
         position: "relative",
-        borderRadius: "20px",
+        borderRadius: "14px",
         touchAction: "none",
         transition: "transform .2s, box-shadow .2s",
         ...(p.dragging && { transform: "scale(1.03)", boxShadow: "0 16px 40px rgba(0,0,0,.3)", zIndex: 2 }),
@@ -235,12 +235,12 @@ function Row(p: {
           gap: p.compact ? 0 : 1.25,
           // Right padding reserves room for the delete button, which sits inside the card.
           p: p.compact ? 1 : "12px 42px 12px 12px",
-          borderRadius: "20px",
+          borderRadius: "14px",
           bgcolor: "var(--surface)",
           cursor: p.dragging ? "grabbing" : "grab",
           flexDirection: p.compact ? "column" : "row",
-          outline: p.active ? `2px solid ${(t.vars ?? t).palette.primary.main}` : "2px solid transparent",
-          outlineOffset: 2,
+          outline: p.active ? `1.5px solid ${(t.vars ?? t).palette.primary.main}` : "1.5px solid transparent",
+          outlineOffset: -1.5,
           transition: "outline-color .15s, filter .15s",
           "&:hover": { bgcolor: "var(--surface)", borderColor: "var(--border)" },
           "&.Mui-selected, &.Mui-selected:hover": { bgcolor: (t.vars ?? t).palette.action.selected },
@@ -249,10 +249,9 @@ function Row(p: {
         {!p.compact && (
           <>
             <Box sx={{ flex: "none", width: 34, textAlign: "center" }}>
-              <Typography sx={{ fontWeight: 600, fontSize: 21, lineHeight: 1.15, fontVariantNumeric: "tabular-nums" }}>{number}</Typography>
+              <Typography sx={{ fontWeight: 400, fontSize: 20, letterSpacing: "-0.03em", lineHeight: 1.15, fontVariantNumeric: "tabular-nums" }}>{number}</Typography>
               <Typography sx={{ fontSize: 12, color: "text.secondary", mt: 0.25 }}>{ext(item.name)}</Typography>
             </Box>
-            <Box sx={{ alignSelf: "stretch", width: "1.5px", bgcolor: "text.primary", opacity: 0.25, my: 0.5 }} />
             <Box sx={{ flex: 1, minWidth: 0 }}>
               {/* Up to two lines, breaking at - _ . before mid-word, so names stay readable in the narrow column. */}
               <Typography

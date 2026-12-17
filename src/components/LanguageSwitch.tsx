@@ -7,6 +7,7 @@ import Menu from "@mui/material/Menu";
 import MenuItem from "@mui/material/MenuItem";
 import Tooltip from "@mui/material/Tooltip";
 import { useState } from "react";
+import { SIZE } from "../theme";
 import { LANGS, setLang, useLang, useT } from "../i18n";
 
 /** Language menu: English (default), 简体中文, 繁體中文, 日本語. */
@@ -25,11 +26,11 @@ export function LanguageSwitch() {
           aria-haspopup="menu"
           aria-expanded={!!anchor}
           sx={{
-            height: 44,
+            height: SIZE.control,
             px: 1.5,
             gap: 0.75,
             borderRadius: 999,
-            bgcolor: "background.paper",
+            bgcolor: "var(--surface)",
             color: "text.secondary",
             fontSize: 13,
             fontWeight: 600,
